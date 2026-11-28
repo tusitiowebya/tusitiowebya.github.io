@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://luxzen.tupaginaya.com.ar/sitemap.xml
