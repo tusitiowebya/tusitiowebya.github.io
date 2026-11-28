@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://jsdserviciotecnico.tupaginaya.com.ar/sitemap.xml
