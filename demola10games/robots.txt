@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://la10games.tupaginaya.com.ar/sitemap.xml
