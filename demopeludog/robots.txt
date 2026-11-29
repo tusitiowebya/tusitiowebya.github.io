@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://peludogcaballito.tupaginaya.com.ar/sitemap.xml
