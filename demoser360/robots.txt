@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ser360.tupaginaya.com.ar/sitemap.xml
