@@ -1109,7 +1109,12 @@ const INDEXNOW_KEY = 'b6f1c0e2a94d4f7e8e3d5a7c2f9b1d04';
 write(`${INDEXNOW_KEY}.txt`, INDEXNOW_KEY);
 write('_indexnow-urls.json', JSON.stringify({ host: 'tupaginaya.com.ar', key: INDEXNOW_KEY, keyLocation: abs(`/${INDEXNOW_KEY}.txt`), urlList: indexable.map((p) => abs(p.url)) }, null, 2));
 
+/* Desde el 30/11/2026 la home de la raíz es la v4 (../tupaginaya-v4, `node build.mjs --prod`).
+   La v3 sigue generando las subpáginas, pero su index.html queda aparte para que
+   subir dist/* no pise la home nueva. */
+fs.renameSync(path.join(DIST, 'index.html'), path.join(DIST, '_home-v3.html'));
 console.log(`✓ ${pages.length} páginas + 404 en dist/ (${indexable.length} indexables)`);
+console.log('  (home de la raíz = v4: dist/index.html se guardó como _home-v3.html y NO se sube)');
 
 /* ---------------------------------------------------------------------
    OG: plantilla → Edge headless → JPG 1200×630
