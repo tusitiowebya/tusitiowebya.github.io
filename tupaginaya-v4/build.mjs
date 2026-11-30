@@ -402,6 +402,16 @@ if(lite)d.classList.add('lite');if(matchMedia('(prefers-reduced-motion: reduce)'
   </div>
 </footer>
 
+<div class="autos" data-state="play">
+  <div class="autos-sp" role="group" aria-label="Velocidad del recorrido"><button type="button" aria-pressed="false">1×</button><button type="button" aria-pressed="true">2×</button><button type="button" aria-pressed="false">3×</button></div>
+  <span class="autos-lb" aria-hidden="true">Recorrer</span>
+  <button class="autos-btn" type="button" aria-label="Recorrer">
+    <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg>
+    <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+    <svg class="i-top" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M12 19V5M6 11l6-6 6 6"/></svg>
+  </button>
+</div>
+
 <script src="vendor/gsap.min.js?v=${ASSET_V}" defer></script>
 <script src="vendor/ScrollTrigger.min.js?v=${ASSET_V}" defer></script>
 <script src="vendor/lenis.min.js?v=${ASSET_V}" defer></script>

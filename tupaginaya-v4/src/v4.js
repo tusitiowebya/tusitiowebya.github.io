@@ -26,6 +26,90 @@
   $$("#menu a").forEach(function (a) { a.addEventListener("click", closeMenu); });
   addEventListener("keydown", function (e) { if (e.key === "Escape" && !menu.hidden) closeMenu(); });
 
+  /* ---------- recorrido automático: botón arriba del chat que baja solo ---------- */
+  var autoLenis = null;
+  (function autoScroll() {
+    var box = $(".autos"), btn = $(".autos-btn"), lb = $(".autos-lb");
+    if (!box) return;
+    var SPEEDS = [0.1, 0.18, 0.32]; /* alturas de pantalla por segundo */
+    var LABELS = { play: "Recorrer", pause: "Pausar", top: "Volver arriba" };
+    var speed = 1, running = false, raf = 0, last = 0, y = 0, state = "play";
+    if (STATIC) SPEEDS = [0.07, 0.12, 0.2];
+    function max() { return Math.max(0, document.documentElement.scrollHeight - innerHeight); }
+    function cur() { return autoLenis ? autoLenis.scroll : scrollY; }
+    function go(to) {
+      if (autoLenis) autoLenis.scrollTo(to, { immediate: true, force: true });
+      else scrollTo({ top: to, behavior: "instant" });
+    }
+    function set(s) {
+      state = s;
+      box.setAttribute("data-state", s);
+      btn.setAttribute("aria-label", LABELS[s]);
+      lb.textContent = LABELS[s];
+    }
+    function frame(t) {
+      var dt = Math.min(0.05, (t - last) / 1000); last = t;
+      var m = max();
+      if (Math.abs(cur() - y) > 80) { stop(); return; } /* lo movió el usuario (barra, teclado, link) */
+      y = Math.min(m, y + SPEEDS[speed] * innerHeight * dt);
+      go(y);
+      if (y >= m - 1) { stop(); set("top"); return; }
+      raf = requestAnimationFrame(frame);
+    }
+    function start() {
+      if (cur() >= max() - 1) { set("top"); return; }
+      running = true; y = cur(); set("pause");
+      last = performance.now(); raf = requestAnimationFrame(frame);
+    }
+    function stop() {
+      if (!running) return;
+      running = false; cancelAnimationFrame(raf);
+      if (state === "pause") set("play");
+    }
+    btn.addEventListener("click", function () {
+      box.classList.add("used");
+      if (state === "top") {
+        if (autoLenis) autoLenis.scrollTo(0, { duration: 2.2 }); else scrollTo({ top: 0, behavior: "smooth" });
+        set("play");
+      } else if (running) stop(); else start();
+    });
+    $$(".autos-sp button").forEach(function (b, i) {
+      b.addEventListener("click", function () {
+        speed = i;
+        $$(".autos-sp button").forEach(function (o, j) { o.setAttribute("aria-pressed", String(i === j)); });
+      });
+    });
+    /* cualquier gesto del usuario (o abrir el chat) toma el control */
+    var mine = function (e) { return e.target.closest && e.target.closest(".autos"); };
+    addEventListener("wheel", stop, { passive: true });
+    addEventListener("pointerdown", function (e) { if (!mine(e)) stop(); }, { passive: true });
+    addEventListener("touchstart", function (e) { if (!mine(e)) stop(); }, { passive: true });
+    addEventListener("keydown", function (e) { if (!mine(e) && e.key !== "Tab") stop(); });
+    addEventListener("scroll", function () { if (!running && state === "top" && cur() < max() - 200) set("play"); }, { passive: true });
+    setTimeout(function () { box.classList.add("used"); }, 6000);
+
+    /* se acomoda al chat: baja al lugar del launcher cuando está oculto y sube sobre el globito */
+    function place() {
+      var c = $(".tpyc"), lift = 0;
+      if (c && !c.classList.contains("tpyc-away")) {
+        var l = $(".tpyc-launch", c), tz = $(".tpyc-teaser", c);
+        lift = (l ? l.offsetHeight + 12 : 72) + (tz && !tz.hidden ? tz.offsetHeight + 10 : 0);
+      }
+      box.style.setProperty("--lift", lift + "px");
+      box.classList.toggle("chat-on", !!(c && c.classList.contains("tpyc-on")));
+      if (c && c.classList.contains("tpyc-on")) stop();
+    }
+    var tries = 0, wait = setInterval(function () {
+      var c = $(".tpyc");
+      if (c || ++tries > 40) {
+        clearInterval(wait);
+        if (c) new MutationObserver(place).observe(c, { attributes: true, subtree: true, attributeFilter: ["class", "hidden"] });
+        place();
+      }
+    }, 250);
+    place();
+  })();
+
   /* ---------- formulario final: nombre -> dominio -> WhatsApp ---------- */
   var form = $("#urlbar"), input = $("#negocio"), urlName = $("#urlName");
   var slug = function (s) {
@@ -88,6 +172,7 @@
       lenis.on("scroll", ST.update);
       gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
       gsap.ticker.lagSmoothing(0);
+      autoLenis = lenis;
       $$('a[href^="#"]').forEach(function (a) {
         a.addEventListener("click", function (e) {
           var id = a.getAttribute("href");
