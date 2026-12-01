@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://noplagfumigaciones.tupaginaya.com.ar/sitemap.xml
