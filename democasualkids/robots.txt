@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://casualkids.tupaginaya.com.ar/sitemap.xml
