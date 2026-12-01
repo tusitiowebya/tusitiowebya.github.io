@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://hidraulicarubber.tupaginaya.com.ar/sitemap.xml
