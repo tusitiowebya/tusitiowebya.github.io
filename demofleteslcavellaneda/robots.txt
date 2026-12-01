@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://fleteslcavellaneda.tupaginaya.com.ar/sitemap.xml
