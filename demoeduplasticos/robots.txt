@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://eduplasticos.tupaginaya.com.ar/sitemap.xml
