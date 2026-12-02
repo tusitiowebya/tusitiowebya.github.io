@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://minifletespablo.tupaginaya.com.ar/sitemap.xml
