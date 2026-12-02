@@ -1,5 +1,5 @@
 {
-  "aviso": "Stock de muestra armado con las unidades que Automotores Molina publicó en sus flyers. Sin precios: disponibilidad y valor se confirman por WhatsApp. Los datos que no figuraban en el flyer quedan sin completar.",
+  "aviso": "Stock de muestra armado con las unidades que Automotores Molina publicó en sus flyers. Los precios figuran solo en las unidades donde el cliente los informó; en el resto, disponibilidad y valor se confirman por WhatsApp.",
   "unidades": [
     {
       "id": "hilux-srx-2019",
@@ -104,14 +104,16 @@
     {
       "id": "onix-joy-2021",
       "marca": "Chevrolet",
-      "modelo": "Onix Joy 1.4",
-      "anio": 2021,
+      "modelo": "Onix Joy+ 1.4",
+      "anio": 2019,
       "tipo": "auto",
-      "caja": null,
+      "caja": "manual",
       "traccion": null,
-      "motor": "1.4",
-      "km": 69000,
-      "extras": [],
+      "motor": "1.4 nafta",
+      "km": 90000,
+      "extras": [
+        "Precio: $6.500.000"
+      ],
       "fotos": [
         "media/stock/chevrolet-onix-joy-2021.jpg",
         "media/stock/chevrolet-onix-joy-2021-b.jpg",
@@ -273,8 +275,10 @@
       "caja": "manual",
       "traccion": "4x2",
       "motor": "1.6 nafta",
-      "km": null,
-      "extras": [],
+      "km": 115000,
+      "extras": [
+        "Precio: $7.000.000"
+      ],
       "fotos": [
         "media/stock/ford-ecosport-2013.jpg"
       ]
