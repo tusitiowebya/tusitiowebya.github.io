@@ -226,10 +226,11 @@ main{padding-top:30px;}
 .adslot{
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
   background:var(--paper-2);border:1px dashed var(--line);border-radius:4px;
-  min-height:92px;margin:28px 0;
+  min-height:92px;margin:28px auto;width:100%;max-width:300px;
 }
-.adslot--wide{min-height:180px;}
-.adslot--side{min-height:400px;margin:0;}
+.adslot#adTop,.adslot#adMid,.adslot--side{min-height:300px;}
+.adslot--wide{min-height:300px;}
+.adslot--side{min-height:300px;margin:0 auto;}
 .adslot__label{font-family:var(--ff-head);font-size:.66rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);}
 .adslot__size{font-family:var(--ff-mono);font-size:.68rem;color:var(--muted);opacity:.6;}
 .adslot.has-banner{padding:0;border:none;background:none;min-height:0;}
