@@ -772,3 +772,5 @@ body.dock-off{padding-bottom:0;}
   .nota__share .nota__wa{flex:1 1 100%;justify-content:center;}
   .nota__share .nota__sh{flex:1;justify-content:center;}
 }
+/* letra grande de Android (QA 03/12): que el masthead y los "ver más" no generen scroll horizontal */
+@media (max-width:480px){.masthead__in{flex-wrap:wrap;row-gap:10px}.block__head{flex-wrap:wrap}.block__more{white-space:normal;min-width:0}}
