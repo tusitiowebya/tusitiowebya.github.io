@@ -697,10 +697,11 @@ function desdeHace(iso) {
     const abierto = list.classList.toggle('is-open');
     burger.setAttribute('aria-expanded', String(abierto));
   });
-  $$('a', list).forEach(a => a.addEventListener('click', () => {
+  list.addEventListener('click', e => {
+    if (!e.target.closest('a')) return;
     list.classList.remove('is-open');
     burger.setAttribute('aria-expanded', 'false');
-  }));
+  });
 })();
 
 /* ─────────── FADE-IN + NAV ACTIVO ─────────── */
@@ -711,10 +712,10 @@ function desdeHace(iso) {
   }, { threshold: 0.06 });
   bloques.forEach(b => io.observe(b));
 
-  const links = $$('.nav__list a');
   const navIo = new IntersectionObserver(entries => {
     entries.forEach(e => {
       if (!e.isIntersecting) return;
+      const links = $$('.nav__list a');   // se consulta cada vez: el panel puede rearmar el menú
       const id = e.target.getAttribute('id');
       const match = links.find(l => l.getAttribute('href') === '#' + id);
       if (match) {
@@ -778,8 +779,94 @@ function desdeHace(iso) {
       .then(r => r.json().then(d => { if (!r.ok) { const e = new Error(d.error || 'HTTP ' + r.status); e.status = r.status; throw e; } return d; }))
       .finally(() => clearTimeout(to));
   }
+  let SECS = null;
   function usarSecciones(lista) {
-    if (Array.isArray(lista) && lista.length) { SEC = {}; lista.forEach(s => { SEC[s.id] = s.nombre; }); }
+    if (Array.isArray(lista) && lista.length) { SEC = {}; SECS = lista; lista.forEach(s => { SEC[s.id] = s.nombre; }); }
+  }
+  const BLOQUES = ['locales', 'policiales', 'politica', 'deportes', 'nacionales', 'internacionales', 'espectaculos', 'tecnologia', 'economia'];
+
+  /* ---- menú y bloques según las secciones del panel (agregar / renombrar / ordenar / ocultar) ---- */
+  function pintarSecciones() {
+    if (!SECS) return;
+    const ul = $('#navList'), home = !!$('.portada');
+    if (ul) {
+      const link = s => home ? ($('#' + s.id + '.block') ? '#' + s.id : 'nota/?s=' + s.id) : (BLOQUES.indexOf(s.id) >= 0 ? ROOT + '#' + s.id : ROOT + 'nota/?s=' + s.id);
+      const act = new URLSearchParams(location.search).get('s');
+      ul.innerHTML = `<li><a href="${home ? '#inicio' : ROOT}"${home ? ' class="active"' : ''}>Inicio</a></li>` +
+        SECS.filter(s => !s.oculta).map(s => `<li><a href="${link(s)}"${act === s.id ? ' class="active"' : ''}>${esc(s.nombre)}</a></li>`).join('');
+    }
+    if (home) SECS.forEach(s => {
+      const b = $('#' + s.id + '.block');
+      if (!b) return;
+      const h = $('.block__head h2', b);
+      if (h) h.textContent = s.nombre;
+      b.hidden = !!s.oculta;
+    });
+  }
+
+  /* ---- auspicios: banner del panel, rotación, impresiones (una por sesión) y clics por el servidor ---- */
+  const CLIC = API.replace(/\/api\/([^/]+)\/$/, '/c/$1/');
+  let cola = [], colaT = null, io = null;
+  function vistos() { try { return JSON.parse(sessionStorage.getItem('atr-imp')) || []; } catch (e) { return []; } }
+  function impresion(id) {
+    const v = vistos();
+    if (!id || v.indexOf(id) >= 0) return;
+    v.push(id);
+    try { sessionStorage.setItem('atr-imp', JSON.stringify(v)); } catch (e) {}
+    cola.push(id);
+    clearTimeout(colaT);
+    colaT = setTimeout(() => {
+      const body = JSON.stringify({ ids: cola.splice(0) });
+      if (!(navigator.sendBeacon && navigator.sendBeacon(API + 'v', new Blob([body], { type: 'text/plain' }))))
+        fetch(API + 'v', { method: 'POST', body, keepalive: true, headers: { 'Content-Type': 'text/plain' } }).catch(() => {});
+    }, 1200);
+  }
+  const waLink = (w, t) => 'https://wa.me/' + w + '?text=' + encodeURIComponent(t);
+  function pintarAvisos(avisos, ajustes) {
+    if ('IntersectionObserver' in window && !io) io = new IntersectionObserver(es => es.forEach(e => {
+      e.target.__vis = e.isIntersecting;
+      if (e.isIntersecting) impresion(e.target.dataset.ad);
+    }), { threshold: 0.5 });
+    $$('.adslot[data-slot]').forEach(el => {
+      if (el.__base == null) el.__base = el.className.replace(/\s*has-banner/, '');
+      clearInterval(el.__rot);
+      const lista = (avisos || {})[el.dataset.slot] || [];
+      if (!lista.length) {
+        el.className = el.__base; delete el.dataset.ad;
+        if (ajustes && ajustes.whatsapp) el.innerHTML = `<a class="adslot__cta" href="${waLink(ajustes.whatsapp, 'Hola! Quiero publicitar en ATR Noticias')}" target="_blank" rel="noopener"><span class="adslot__label">Publicitá acá</span><span class="adslot__size">Escribinos por WhatsApp</span></a>`;
+        return;
+      }
+      let i = Math.floor(Math.random() * lista.length);
+      const mostrar = () => {
+        const a = lista[i % lista.length];
+        el.className = el.__base + ' has-banner';
+        el.dataset.ad = a.id;
+        el.innerHTML = `<a class="adslot__link" href="${CLIC + a.id}" target="_blank" rel="noopener sponsored"><img class="adslot__banner" src="${esc(a.banner)}" alt="Publicidad: ${esc(a.nombre)}" loading="lazy"></a><span class="adslot__tag">Publicidad</span>`;
+        if (el.__vis) impresion(a.id);
+      };
+      mostrar();
+      if (lista.length > 1) el.__rot = setInterval(() => { i++; mostrar(); }, 15000);
+      if (io) io.observe(el);
+    });
+  }
+  function pintarContacto(ajustes) {
+    if (!ajustes || !ajustes.whatsapp) return;
+    $$('[data-wa]').forEach(a => { a.href = waLink(ajustes.whatsapp, a.dataset.wa || 'Hola!'); });
+    $$('[data-mail]').forEach(el => {
+      el.hidden = !ajustes.email;
+      const a = $('a', el);
+      if (a && ajustes.email) { a.href = 'mailto:' + ajustes.email; a.textContent = ajustes.email; }
+    });
+  }
+  // lo que comparten todas las páginas cuando responde el panel
+  function comunes(d) {
+    pintarSecciones();
+    pintarAvisos(d.avisos, d.ajustes);
+    pintarContacto(d.ajustes);
+    if (d.ticker && d.ticker.length) pintarTicker(d.ticker);
+    if (d.radio && window.__radioSet) window.__radioSet(d.radio);
+    const demo = $('.footer__demo');
+    if (demo && d.notas) demo.hidden = !d.notas.some(n => n.ejemplo);
   }
 
   /* ---- helpers de formato ---- */
@@ -860,9 +947,8 @@ function desdeHace(iso) {
   }
 
   function pintarPortada(d) {
-    if (d.ticker && d.ticker.length) pintarTicker(d.ticker);
+    comunes(d);
     if (d.minuto && d.minuto.length) pintarMinuto(d.minuto);
-    if (d.radio && window.__radioSet) window.__radioSet(d.radio);
     const notas = d.notas || [];
     if (!notas.length) return;
 
@@ -885,7 +971,7 @@ function desdeHace(iso) {
 
     // secciones: sin repetir lo que ya está en portada (salvo que la sección quede vacía)
     $$('.block[id]').forEach(sec => {
-      if (!SEC[sec.id]) return;
+      if (!SEC[sec.id] || sec.hidden) return;
       let lista = notas.filter(n => n.seccion === sec.id && !usados.has(n.id));
       if (!lista.length) lista = notas.filter(n => n.seccion === sec.id);
       if (lista.length) pintarSeccion(sec, lista);
@@ -899,10 +985,6 @@ function desdeHace(iso) {
       notas.forEach(n => { if (top.length < 5 && top.indexOf(n) < 0) top.push(n); });
       rk.innerHTML = top.slice(0, 5).map((n, i) => `<li><span class="ranking__n">${i + 1}</span><a href="${href(n)}">${esc(n.titulo)}</a></li>`).join('');
     }
-
-    // el aviso de "sitio de muestra" se va cuando ya no quedan notas de ejemplo
-    const demo = $('.footer__demo');
-    if (demo) demo.hidden = !notas.some(n => n.ejemplo);
   }
 
   /* ---- caché local: pinta al instante y después actualiza ---- */
@@ -919,6 +1001,28 @@ function desdeHace(iso) {
   if ($('.portada')) {
     portal(pintarPortada);
     return;
+  }
+
+  /* ════════ PÁGINAS INSTITUCIONALES (contacto, quiénes somos, privacidad) ════════ */
+  const inst = $('#paginaPage');
+  if (inst) {
+    portal(d => { comunes(d); pintarUltimas(d, null); });
+    traer('pagina/' + inst.dataset.pagina).then(d => {
+      const pg = d.pagina;
+      if (!pg || !pg.texto) return;
+      const h = $('.nota__title', inst), c = $('.nota__cuerpo', inst);
+      if (h && pg.titulo) { h.textContent = pg.titulo; document.title = pg.titulo + ' — ATR Noticias'; }
+      if (c) c.innerHTML = cuerpoHTML(pg.texto);
+      pintarContacto(d.ajustes);
+    }).catch(() => {});
+    return;
+  }
+  function pintarUltimas(d, sin) {
+    const ul = $('#ultimas');
+    if (ul && d.notas && d.notas.length) {
+      ul.innerHTML = d.notas.filter(n => n.id !== sin).slice(0, 6).map((n, i) => `<li><span class="ranking__n">${i + 1}</span><a href="${href(n)}">${esc(n.titulo)}</a></li>`).join('');
+      ul.closest('.widget').hidden = false;
+    }
   }
 
   /* ════════ PÁGINA nota/ ════════ */
@@ -1000,7 +1104,10 @@ function desdeHace(iso) {
       ${compartir()}
       ${n.foto ? `<figure class="nota__foto">${img(n, '')}${n.fotoPie ? `<figcaption>${esc(n.fotoPie)}</figcaption>` : ''}</figure>` : ''}
       <div class="nota__cuerpo">${cuerpoHTML(n.cuerpo || n.bajada)}</div>
+      ${n.fuente && (n.fuente.nombre || n.fuente.link) ? `<p class="nota__fuente">Fuente: ${n.fuente.link ? `<a href="${esc(n.fuente.link)}" target="_blank" rel="noopener">${esc(n.fuente.nombre || new URL(n.fuente.link).hostname.replace(/^www\./, ''))}</a>` : esc(n.fuente.nombre)}</p>` : ''}
       ${compartir(' nota__share--pie')}`;
+    const adNota = $('#adNota');
+    if (adNota) adNota.hidden = false;
     $$('.nota__copiar', pagina).forEach(b => b.addEventListener('click', () => {
       const listo = () => { b.textContent = '¡Copiado!'; setTimeout(() => { b.textContent = 'Copiar link'; }, 2000); };
       if (navigator.clipboard) navigator.clipboard.writeText(url).then(listo, () => prompt('Copiá el link:', url));
@@ -1039,20 +1146,16 @@ function desdeHace(iso) {
     cargar();
   }
 
-  // ticker, minuto, radio y "lo último" del costado
-  portal(d => {
-    if (d.ticker && d.ticker.length) pintarTicker(d.ticker);
-    if (d.radio && window.__radioSet) window.__radioSet(d.radio);
-    const ul = $('#ultimas');
-    if (ul && d.notas && d.notas.length) {
-      ul.innerHTML = d.notas.filter(n => n.id !== id).slice(0, 6).map((n, i) => `<li><span class="ranking__n">${i + 1}</span><a href="${href(n)}">${esc(n.titulo)}</a></li>`).join('');
-      ul.closest('.widget').hidden = false;
-    }
-    const demo = $('.footer__demo');
-    if (demo && d.notas) demo.hidden = !d.notas.some(n => n.ejemplo);
-  });
+  // ticker, radio, menú, auspicios y "lo último" del costado
+  const datosPortal = portal(d => { comunes(d); pintarUltimas(d, id); });
 
-  if (id) {
+  if (s && !SEC[s]) { // sección nueva creada en el panel: hay que esperar la lista
+    datosPortal.then(() => {
+      if (SEC[s]) pintarListado(SEC[s], 'Las últimas notas de la sección', 'notas?s=' + encodeURIComponent(s));
+      else pintarListado('Últimas noticias', '', 'notas?x=1');
+      if (SEC[s]) seo({ titulo: SEC[s] + ' de Formosa', desc: `Las últimas noticias de ${SEC[s]} en ATR Noticias, el diario digital de Formosa.`, url: urlCanon + '?s=' + s });
+    });
+  } else if (id) {
     traer('nota/' + encodeURIComponent(id) + '?v=1').then(d => { usarSecciones(d.secciones); pintarNota(d.nota); })
       .catch(e => {
         seo({ titulo: 'Nota no disponible', desc: 'Esta nota de ATR Noticias no está disponible.', url: urlCanon, robots: 'noindex, follow' });

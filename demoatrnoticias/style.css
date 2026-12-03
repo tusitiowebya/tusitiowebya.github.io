@@ -774,3 +774,20 @@ body.dock-off{padding-bottom:0;}
 }
 /* letra grande de Android (QA 03/12): que el masthead y los "ver más" no generen scroll horizontal */
 @media (max-width:480px){.masthead__in{flex-wrap:wrap;row-gap:10px}.block__head{flex-wrap:wrap}.block__more{white-space:normal;min-width:0}}
+
+/* ═══════════ AUSPICIOS DEL PANEL + PÁGINAS INSTITUCIONALES ═══════════ */
+.adslot{position:relative;}
+.adslot__link{display:block;width:100%;}
+.adslot__tag{position:absolute;top:6px;right:6px;font-family:var(--ff-head);font-size:.56rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;background:rgba(16,17,20,.62);color:#fff;padding:2px 6px;border-radius:2px;pointer-events:none;}
+.adslot__cta{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;align-self:stretch;flex:1;width:100%;min-height:inherit;text-align:center;padding:16px;}
+.adslot__cta .adslot__label{font-size:.8rem;color:var(--ink);}
+.adslot__cta .adslot__size{opacity:1;color:#178C46;font-family:var(--ff-head);font-weight:700;font-size:.78rem;}
+.adslot__cta:hover .adslot__label{color:var(--rojo);}
+.adslot--nota{margin:0 auto 40px;}
+.nota__fuente{font-family:var(--ff-head);font-size:.85rem;color:var(--muted);margin:-4px 0 18px;padding:10px 14px;border-left:3px solid var(--line);background:var(--paper-2);border-radius:0 4px 4px 0;}
+.nota__fuente a{color:var(--ink);text-decoration:underline;text-underline-offset:2px;font-weight:700;}
+.pagina .nota__title{margin-bottom:22px;}
+.pagina__contacto{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 26px;}
+.pagina__contacto .nota__wa{min-height:48px;font-size:.92rem;}
+.pagina__mail{font-family:var(--ff-head);font-size:.95rem;margin-bottom:18px;}
+.pagina__mail a{color:var(--rojo);font-weight:700;overflow-wrap:anywhere;}
