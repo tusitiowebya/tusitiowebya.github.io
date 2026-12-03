@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://fletescaseros.tupaginaya.com.ar/sitemap.xml
