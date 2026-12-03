@@ -10,6 +10,15 @@
 
 const CONFIG = {
 
+  /* ── PANEL DE CARGAS ──────────────────────────────────────────
+     Las notas, el ticker, el minuto a minuto y la radio se cargan
+     desde el panel (https://notas.tupaginaya.com.ar/atr/). Lo de
+     abajo (ticker, minuto, radio y las notas escritas en el HTML)
+     queda de respaldo: se ve solo si el panel no responde.       */
+  panel: {
+    api: 'https://notas.tupaginaya.com.ar/api/atr/'
+  },
+
   /* ── RADIO ────────────────────────────────────────────────────
      Cuando tengas el stream real de ATR Radio (Shoutcast / Icecast
      / Zeno / RadioBoss), pegá la URL acá y listo. Tiene que ser
@@ -170,24 +179,28 @@ const $$ = (s, ctx = document) => Array.from(ctx.querySelectorAll(s));
   if (el) el.textContent = new Date().getFullYear();
 })();
 
-/* ─────────── TICKER + MINUTO A MINUTO ─────────── */
-(function contenidoDinamico() {
-  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+/* ─────────── TICKER + MINUTO A MINUTO ───────────
+   Arrancan con CONFIG y el panel de cargas los reemplaza si responde. */
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
 
+function pintarTicker(lista) {
   const tk = $('#tickerContent');
-  if (tk) {
-    // se duplica para que el loop no deje hueco
-    const items = CONFIG.ticker.map(t => `<span>${esc(t)}</span>`).join('');
-    tk.innerHTML = items + items;
-  }
-
+  if (!tk || !lista || !lista.length) return;
+  // se duplica para que el loop no deje hueco
+  const items = lista.map(t => `<span>${esc(t)}</span>`).join('');
+  tk.innerHTML = items + items;
+  // misma velocidad de lectura con pocos o muchos títulos
+  tk.style.animationDuration = Math.max(30, Math.round(lista.join(' ').length * 0.13)) + 's';
+}
+function pintarMinuto(lista) {
   const mm = $('#minutoList');
-  if (mm) {
-    mm.innerHTML = CONFIG.minuto.map((m, i) =>
-      `<li class="${i === 0 ? 'is-new' : ''}"><time>${esc(m.hora)}</time><a href="#">${esc(m.texto)}</a></li>`
-    ).join('');
-  }
-})();
+  if (!mm || !lista || !lista.length) return;
+  mm.innerHTML = lista.map((m, i) =>
+    `<li class="${i === 0 ? 'is-new' : ''}"><time>${esc(m.hora)}</time><a href="#">${esc(m.texto)}</a></li>`
+  ).join('');
+}
+pintarTicker(CONFIG.ticker);
+pintarMinuto(CONFIG.minuto);
 
 /* ─────────── CLIMA EN VIVO (Open-Meteo, sin key) ─────────── */
 (function clima() {
@@ -427,6 +440,19 @@ const $$ = (s, ctx = document) => Array.from(ctx.querySelectorAll(s));
 
   if (vol) vol.addEventListener('input', () => { audio.volume = vol.value / 100; });
 
+  /* el panel de cargas puede cambiar el stream, el nombre y el dial */
+  window.__radioSet = r => {
+    if (!r) return;
+    if (r.stream && /^https:\/\//.test(r.stream) && r.stream !== CONFIG.radio.stream) {
+      CONFIG.radio.stream = r.stream;
+      if (audio.paused) { audio.src = r.stream; }
+      if (window.__radioUrl) window.__radioUrl(r.stream);
+    }
+    const nom = r.nombre || CONFIG.radio.nombre, dial = r.dial || '';
+    $$('.radio__name').forEach(el => { el.innerHTML = esc(nom) + (dial ? ` <span>${esc(dial)}</span>` : ''); });
+    $$('.dock__name').forEach(el => { el.innerHTML = esc(nom) + (dial ? ` <b>${esc(dial)}</b>` : ''); });
+  };
+
   /* --- escuchar en un reproductor externo (Winamp, VLC, foobar, el auto) ---
      Se muestra la URL del stream para copiar y pegar. Sale de CONFIG, así que
      cuando se cambie el stream real esto queda correcto solo.                */
@@ -438,6 +464,7 @@ const $$ = (s, ctx = document) => Array.from(ctx.querySelectorAll(s));
     if (!btn || !caja || !urlEl) return;
 
     urlEl.textContent = CONFIG.radio.stream;
+    window.__radioUrl = u => { urlEl.textContent = u; };
 
     btn.addEventListener('click', () => {
       const abierto = !caja.hidden;
@@ -446,7 +473,7 @@ const $$ = (s, ctx = document) => Array.from(ctx.querySelectorAll(s));
     });
 
     if (copiar) copiar.addEventListener('click', async () => {
-      const texto = CONFIG.radio.stream;
+      const texto = urlEl.textContent;
       let ok = false;
       try {
         await navigator.clipboard.writeText(texto);
@@ -636,17 +663,15 @@ function desdeHace(iso) {
 
 /* ─────────── RIEL HORIZONTAL (espectáculos) ─────────── */
 (function riel() {
-  const rail = $('#rail');
-  const prev = $('#railPrev');
-  const next = $('#railNext');
-  if (!rail || !prev || !next) return;
-
-  const paso = () => {
+  // delegado: el panel de cargas vuelve a pintar el bloque y los botones se reemplazan
+  document.addEventListener('click', e => {
+    const btn = e.target.closest && e.target.closest('#railPrev, #railNext');
+    const rail = $('#rail');
+    if (!btn || !rail) return;
     const card = rail.querySelector('.rail__card');
-    return card ? card.offsetWidth + 22 : 280;
-  };
-  prev.addEventListener('click', () => rail.scrollBy({ left: -paso(), behavior: 'smooth' }));
-  next.addEventListener('click', () => rail.scrollBy({ left:  paso(), behavior: 'smooth' }));
+    const paso = card ? card.offsetWidth + 22 : 280;
+    rail.scrollBy({ left: btn.id === 'railPrev' ? -paso : paso, behavior: 'smooth' });
+  });
 })();
 
 /* ─────────── BARRA DE LECTURA ─────────── */
@@ -705,13 +730,13 @@ function desdeHace(iso) {
   });
 })();
 
-/* ─────────── BUSCADOR (demo) ─────────── */
+/* ─────────── BUSCADOR (busca en las notas del panel) ─────────── */
 (function buscador() {
   const btn = $('#navSearch');
   if (!btn) return;
   btn.addEventListener('click', () => {
-    const q = prompt('Buscar en ATR Noticias:');
-    if (q) alert(`Mostrando resultados para "${q}".\n\n(Demo: el buscador se conecta al panel de carga de notas.)`);
+    const q = (prompt('Buscar en ATR Noticias:') || '').trim();
+    if (q) location.href = (document.body.dataset.root || '') + 'nota/?q=' + encodeURIComponent(q);
   });
 })();
 
@@ -724,4 +749,324 @@ function desdeHace(iso) {
     barra.classList.add('is-hidden');
     document.body.classList.add('dock-off');
   });
+})();
+
+/* ═══════════════════════════════════════════════════════════════
+   NOTAS DEL PANEL DE CARGAS
+   Portada y secciones se llenan con las notas publicadas en el panel,
+   respetando el mismo HTML de cada bloque. Si el panel no responde o
+   una sección no tiene notas, queda lo que está escrito en el HTML.
+   La página nota/ muestra una nota (?id=), una sección (?s=) o una
+   búsqueda (?q=).
+   ═══════════════════════════════════════════════════════════════ */
+(function notasDelPanel() {
+  const API = CONFIG.panel && CONFIG.panel.api;
+  if (!API) return;
+  const ROOT = document.body.dataset.root || '';
+  const CACHE = 'atr-panel-v1';
+  const TZ = 'America/Argentina/Buenos_Aires';
+  const KICKER = { internacionales: 'intern' };
+  let SEC = {
+    locales: 'Locales', policiales: 'Policiales', politica: 'Política', deportes: 'Deportes', nacionales: 'Nacionales',
+    internacionales: 'Internacionales', espectaculos: 'Espectáculos', tecnologia: 'Tecnología', economia: 'Economía'
+  };
+
+  function traer(ruta) {
+    const ctrl = new AbortController();
+    const to = setTimeout(() => ctrl.abort(), 7000);
+    return fetch(API + ruta, { signal: ctrl.signal })
+      .then(r => r.json().then(d => { if (!r.ok) { const e = new Error(d.error || 'HTTP ' + r.status); e.status = r.status; throw e; } return d; }))
+      .finally(() => clearTimeout(to));
+  }
+  function usarSecciones(lista) {
+    if (Array.isArray(lista) && lista.length) { SEC = {}; lista.forEach(s => { SEC[s.id] = s.nombre; }); }
+  }
+
+  /* ---- helpers de formato ---- */
+  const dia = d => new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
+  function cuando(iso, corto) {
+    const d = new Date(iso), min = Math.floor((Date.now() - d) / 60000);
+    if (!isFinite(min)) return '';
+    if (min < 1) return 'Recién';
+    if (min < 60) return corto ? `Hace ${min} min` : `Hace ${min} minuto${min > 1 ? 's' : ''}`;
+    const h = Math.floor(min / 60);
+    if (h < 24) return corto ? `Hace ${h} h` : `Hace ${h} hora${h > 1 ? 's' : ''}`;
+    const dias = Math.round((Date.parse(dia(new Date())) - Date.parse(dia(d))) / 864e5);
+    if (dias <= 1) return 'Ayer';
+    if (dias < 7) return `Hace ${dias} días`;
+    return d.toLocaleDateString('es-AR', { timeZone: TZ, day: 'numeric', month: 'long' });
+  }
+  const fechaLarga = iso => new Date(iso).toLocaleString('es-AR', { timeZone: TZ, day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false });
+  const kc = s => 'kicker kicker--' + (KICKER[s] || s);
+  const secNom = s => SEC[s] || '';
+  const vol = n => n.volanta || secNom(n.seccion);
+  const href = n => ROOT + 'nota/?id=' + encodeURIComponent(n.id);
+  function foto(n) {
+    if (n.foto && /^https:\/\//.test(n.foto)) return n.foto;
+    if (n.foto) return ROOT + n.foto;
+    return ROOT + 'images/' + (SEC[n.seccion] ? n.seccion : 'hero') + '.jpg';
+  }
+  const img = (n, extra) => `<img src="${esc(foto(n))}" alt="${esc(n.fotoPie || n.titulo)}"${extra == null ? ' loading="lazy"' : extra}>`;
+
+  /* ---- markup de cada bloque (igual al HTML original) ---- */
+  const H = {
+    lead: n => `<article class="lead">
+      <a href="${href(n)}" class="lead__media">${img(n, ' width="1400" height="800"')}<span class="lead__badge">${esc(vol(n))}</span></a>
+      <h1 class="lead__title"><a href="${href(n)}">${esc(n.titulo)}</a></h1>
+      ${n.bajada ? `<p class="lead__excerpt">${esc(n.bajada)}</p>` : ''}
+      <div class="byline"><span class="byline__author">${esc(n.autor || 'Redacción ATR')}</span><span class="byline__dot">·</span><span>${cuando(n.fecha)}</span><span class="byline__dot">·</span><span>${n.min || 1} min de lectura</span></div>
+    </article>`,
+    sub: n => `<article class="sub">
+      <a href="${href(n)}" class="sub__media">${img(n)}</a>
+      <div><span class="${kc(n.seccion)}">${esc(vol(n))}</span><h3><a href="${href(n)}">${esc(n.titulo)}</a></h3><span class="sub__time">${cuando(n.fecha)}</span></div>
+    </article>`,
+    wide: (n, clase) => `<article class="${clase}">
+      <a href="${href(n)}" class="wide__media">${img(n)}</a>
+      <div class="wide__body"><span class="${kc(n.seccion)}">${esc(vol(n))}</span><h3><a href="${href(n)}">${esc(n.titulo)}</a></h3>${n.bajada ? `<p>${esc(n.bajada)}</p>` : ''}<span class="card__time">${cuando(n.fecha)}</span></div>
+    </article>`,
+    card: (n, clase) => `<article class="${clase || 'card'}">
+      <a href="${href(n)}" class="card__media">${img(n)}</a>
+      <span class="${kc(n.seccion)}">${esc(vol(n))}</span><h3><a href="${href(n)}">${esc(n.titulo)}</a></h3>${/card--big/.test(clase) && n.bajada ? `<p>${esc(n.bajada)}</p>` : ''}<span class="card__time">${cuando(n.fecha)}</span>
+    </article>`,
+    feat: (n, clase) => `<article class="${clase}">
+      <a href="${href(n)}" class="feat__media">${img(n)}</a>
+      <h3><a href="${href(n)}">${esc(n.titulo)}</a></h3><span class="card__time">${cuando(n.fecha)}</span>
+    </article>`,
+    rail: n => `<article class="rail__card">
+      <a href="${href(n)}" class="rail__media">${img(n)}</a>
+      <span class="${kc(n.seccion)}">${esc(vol(n))}</span><h3><a href="${href(n)}">${esc(n.titulo)}</a></h3><span class="card__time">${cuando(n.fecha)}</span>
+    </article>`,
+    li: n => `<li><a href="${href(n)}">${esc(n.titulo)}</a><span>${cuando(n.fecha, true)}</span></li>`
+  };
+
+  // guarda el HTML original una sola vez para poder volver a pintar (caché + datos frescos)
+  function original(el) { if (el && el.__orig == null) el.__orig = el.innerHTML; if (el) el.innerHTML = el.__orig; return el; }
+
+  function pintarSeccion(sec, lista) {
+    original(sec);
+    const q = lista.slice();
+    const wide = $('.wide', sec);
+    if (wide) wide.outerHTML = H.wide(q.shift(), wide.className);
+    const feat = $('.feat', sec);
+    if (feat) feat.outerHTML = H.feat(q.shift(), feat.className);
+    const grid = $('.grid', sec);
+    if (grid) grid.innerHTML = $$('article', grid).map(a => q.length ? H.card(q.shift(), a.className) : '').join('');
+    const rail = $('.rail', sec);
+    if (rail) rail.innerHTML = q.splice(0, 10).map(H.rail).join('');
+    const list = $('.list', sec);
+    if (list) { const max = list.children.length; list.innerHTML = q.splice(0, max).map(H.li).join(''); list.hidden = !list.children.length; }
+    const mas = $('.block__more', sec);
+    if (mas) mas.href = ROOT + 'nota/?s=' + sec.id;
+  }
+
+  function pintarPortada(d) {
+    if (d.ticker && d.ticker.length) pintarTicker(d.ticker);
+    if (d.minuto && d.minuto.length) pintarMinuto(d.minuto);
+    if (d.radio && window.__radioSet) window.__radioSet(d.radio);
+    const notas = d.notas || [];
+    if (!notas.length) return;
+
+    // portada: destacadas primero (las más nuevas), después las últimas
+    const port = notas.filter(n => n.destacada).concat(notas.filter(n => !n.destacada)).slice(0, 3);
+    const usados = new Set(port.map(n => n.id));
+    const portada = $('.portada');
+    if (portada) {
+      original(portada);
+      const lead = $('.lead', portada);
+      if (lead) lead.outerHTML = H.lead(port[0]);
+      const side = $('.portada__side', portada);
+      if (side) {
+        const subs = $$('.sub', side);
+        const html = port.slice(1, 3).map(H.sub).join('');
+        if (subs.length) { subs[0].insertAdjacentHTML('beforebegin', html); subs.forEach(s => s.remove()); }
+      }
+      pintarMinuto(d.minuto && d.minuto.length ? d.minuto : CONFIG.minuto);
+    }
+
+    // secciones: sin repetir lo que ya está en portada (salvo que la sección quede vacía)
+    $$('.block[id]').forEach(sec => {
+      if (!SEC[sec.id]) return;
+      let lista = notas.filter(n => n.seccion === sec.id && !usados.has(n.id));
+      if (!lista.length) lista = notas.filter(n => n.seccion === sec.id);
+      if (lista.length) pintarSeccion(sec, lista);
+    });
+
+    // lo más leído de la semana (completa con las últimas si faltan)
+    const rk = $('.ranking');
+    if (rk) {
+      const porId = {}; notas.forEach(n => { porId[n.id] = n; });
+      const top = (d.masLeidas || []).map(id => porId[id]).filter(Boolean);
+      notas.forEach(n => { if (top.length < 5 && top.indexOf(n) < 0) top.push(n); });
+      rk.innerHTML = top.slice(0, 5).map((n, i) => `<li><span class="ranking__n">${i + 1}</span><a href="${href(n)}">${esc(n.titulo)}</a></li>`).join('');
+    }
+
+    // el aviso de "sitio de muestra" se va cuando ya no quedan notas de ejemplo
+    const demo = $('.footer__demo');
+    if (demo) demo.hidden = !notas.some(n => n.ejemplo);
+  }
+
+  /* ---- caché local: pinta al instante y después actualiza ---- */
+  function cache() { try { const c = JSON.parse(localStorage.getItem(CACHE)); return c && Date.now() - c.t < 12 * 36e5 ? c.d : null; } catch (e) { return null; } }
+  function guardarCache(d) { try { localStorage.setItem(CACHE, JSON.stringify({ t: Date.now(), d })); } catch (e) {} }
+  function portal(pintar) {
+    const c = cache();
+    if (c) { usarSecciones(c.secciones); pintar(c); }
+    return traer('portal').then(d => { usarSecciones(d.secciones); guardarCache(d); pintar(d); return d; })
+      .catch(() => c || null);
+  }
+
+  /* ════════ PORTADA ════════ */
+  if ($('.portada')) {
+    portal(pintarPortada);
+    return;
+  }
+
+  /* ════════ PÁGINA nota/ ════════ */
+  const pagina = $('#notaPage');
+  if (!pagina) return;
+  const qs = new URLSearchParams(location.search);
+  const id = qs.get('id'), s = qs.get('s'), q = (qs.get('q') || '').trim();
+  const urlCanon = location.origin + location.pathname;
+
+  function meta(sel, attr, val) {
+    let el = document.querySelector(sel);
+    if (!el) {
+      el = document.createElement(sel.indexOf('link') === 0 ? 'link' : 'meta');
+      const m = /\[(\w+(?::\w+)?)="([^"]+)"\]/.exec(sel);
+      el.setAttribute(m[1], m[2]);
+      document.head.appendChild(el);
+    }
+    el.setAttribute(attr, val);
+  }
+  function seo(o) {
+    document.title = o.titulo + ' — ATR Noticias';
+    meta('meta[name="description"]', 'content', o.desc);
+    meta('link[rel="canonical"]', 'href', o.url);
+    meta('meta[name="robots"]', 'content', o.robots || 'index, follow');
+    meta('meta[property="og:title"]', 'content', o.titulo);
+    meta('meta[property="og:description"]', 'content', o.desc);
+    meta('meta[property="og:url"]', 'content', o.url);
+    meta('meta[property="og:type"]', 'content', o.tipo || 'website');
+    if (o.img) { meta('meta[property="og:image"]', 'content', o.img); meta('meta[name="twitter:image"]', 'content', o.img); }
+    meta('meta[name="twitter:title"]', 'content', o.titulo);
+    meta('meta[name="twitter:description"]', 'content', o.desc);
+  }
+  const abs = u => new URL(u, location.href).href;
+  const corto = (t, n) => { t = String(t || '').replace(/\s+/g, ' ').trim(); return t.length > n ? t.slice(0, n - 1).replace(/\s+\S*$/, '') + '…' : t; };
+
+  // cuerpo: párrafos separados por renglón vacío, **negrita**, [texto](https://link), links sueltos y "## subtítulo"
+  function cuerpoHTML(t) {
+    const inline = s => esc(s)
+      .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+      .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
+      .replace(/(^|[\s(])(https?:\/\/[^\s<)]+)/g, '$1<a href="$2" target="_blank" rel="noopener">$2</a>')
+      .replace(/\n/g, '<br>');
+    return String(t || '').split(/\n\s*\n/).map(p => p.trim()).filter(Boolean)
+      .map(p => /^##\s+/.test(p) ? `<h2>${inline(p.replace(/^##\s+/, ''))}</h2>` : `<p>${inline(p)}</p>`).join('');
+  }
+
+  function aviso(titulo, texto) {
+    pagina.innerHTML = `<div class="nota__aviso"><h1>${esc(titulo)}</h1><p>${esc(texto)}</p><a class="nota__btn" href="${ROOT}">Ir a la portada</a></div>`;
+  }
+
+  function pintarNota(n) {
+    const url = urlCanon + '?id=' + encodeURIComponent(n.id);
+    const desc = corto(n.bajada || n.cuerpo || n.titulo, 155);
+    const fotoAbs = n.foto ? abs(foto(n)) : abs(ROOT + 'images/og-image.jpg');
+    seo({ titulo: n.titulo, desc, url, img: fotoAbs, tipo: 'article' });
+    const ld = document.createElement('script');
+    ld.type = 'application/ld+json';
+    ld.textContent = JSON.stringify({
+      '@context': 'https://schema.org', '@type': 'NewsArticle', headline: corto(n.titulo, 110), description: desc,
+      image: [fotoAbs], datePublished: n.fecha, dateModified: n.fecha, mainEntityOfPage: url, articleSection: secNom(n.seccion),
+      author: { '@type': n.autor ? 'Person' : 'Organization', name: n.autor || 'ATR Noticias' },
+      publisher: { '@type': 'NewsMediaOrganization', name: 'ATR Noticias', logo: { '@type': 'ImageObject', url: abs(ROOT + 'images/favicon-512.png') } }
+    });
+    document.head.appendChild(ld);
+
+    const wa = 'https://wa.me/?text=' + encodeURIComponent(n.titulo + '\n' + url);
+    const fb = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(url);
+    const compartir = extra => `<div class="nota__share${extra || ''}">
+        <a class="nota__wa" href="${wa}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4.2-.4.7-1.4a.5.5 0 000-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.7 11.8 11.8 0 004.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 001.8-1.2 2.2 2.2 0 00.1-1.3c0-.1-.2-.2-.5-.3z"/></svg>Compartir por WhatsApp</a>
+        <a class="nota__sh" href="${fb}" target="_blank" rel="noopener" aria-label="Compartir en Facebook">Facebook</a>
+        <button class="nota__sh nota__copiar" type="button">Copiar link</button>
+      </div>`;
+    pagina.innerHTML = `
+      <a class="${kc(n.seccion)}" href="?s=${esc(n.seccion)}">${esc(secNom(n.seccion))}</a>
+      ${n.volanta ? `<p class="nota__volanta">${esc(n.volanta)}</p>` : ''}
+      <h1 class="nota__title">${esc(n.titulo)}</h1>
+      ${n.bajada ? `<p class="nota__bajada">${esc(n.bajada)}</p>` : ''}
+      <div class="byline"><span class="byline__author">${esc(n.autor || 'Redacción ATR')}</span><span class="byline__dot">·</span><time datetime="${esc(n.fecha)}">${fechaLarga(n.fecha)}</time><span class="byline__dot">·</span><span>${n.min || 1} min de lectura</span></div>
+      ${compartir()}
+      ${n.foto ? `<figure class="nota__foto">${img(n, '')}${n.fotoPie ? `<figcaption>${esc(n.fotoPie)}</figcaption>` : ''}</figure>` : ''}
+      <div class="nota__cuerpo">${cuerpoHTML(n.cuerpo || n.bajada)}</div>
+      ${compartir(' nota__share--pie')}`;
+    $$('.nota__copiar', pagina).forEach(b => b.addEventListener('click', () => {
+      const listo = () => { b.textContent = '¡Copiado!'; setTimeout(() => { b.textContent = 'Copiar link'; }, 2000); };
+      if (navigator.clipboard) navigator.clipboard.writeText(url).then(listo, () => prompt('Copiá el link:', url));
+      else prompt('Copiá el link:', url);
+    }));
+
+    // más notas de la misma sección
+    traer('notas?s=' + encodeURIComponent(n.seccion) + '&n=4').then(d => {
+      const otras = (d.notas || []).filter(x => x.id !== n.id).slice(0, 3);
+      const box = $('#relacionadas');
+      if (!box || !otras.length) return;
+      box.innerHTML = `<header class="block__head"><h2>Más de ${esc(secNom(n.seccion))}</h2><a href="?s=${esc(n.seccion)}" class="block__more">Ver todas</a></header>
+        <div class="grid grid--3">${otras.map(x => H.card(x, 'card')).join('')}</div>`;
+      box.hidden = false;
+      box.classList.add('is-visible');
+    }).catch(() => {});
+  }
+
+  function pintarListado(titulo, sub, ruta) {
+    let pag = 0;
+    pagina.innerHTML = `<header class="block__head"><h2>${esc(titulo)}</h2></header>${sub ? `<p class="listado__sub">${esc(sub)}</p>` : ''}
+      <div class="grid grid--3 listado" id="listado"></div><p class="listado__vacio" id="listadoVacio" hidden></p>
+      <button class="nota__btn listado__mas" id="listadoMas" type="button" hidden>Ver más notas</button>`;
+    const grid = $('#listado'), mas = $('#listadoMas'), vacio = $('#listadoVacio');
+    function cargar() {
+      mas.disabled = true;
+      traer(ruta + '&n=24&p=' + pag).then(d => {
+        grid.insertAdjacentHTML('beforeend', (d.notas || []).map(x => H.card(x, 'card')).join(''));
+        pag++;
+        mas.hidden = grid.children.length >= d.total;
+        mas.disabled = false;
+        if (!d.total) { vacio.textContent = q ? 'No encontramos notas con esas palabras. Probá con otras.' : 'Todavía no hay notas en esta sección.'; vacio.hidden = false; }
+      }).catch(() => { vacio.textContent = 'No pudimos cargar las notas. Revisá tu conexión y probá de nuevo.'; vacio.hidden = false; mas.hidden = true; });
+    }
+    mas.addEventListener('click', cargar);
+    cargar();
+  }
+
+  // ticker, minuto, radio y "lo último" del costado
+  portal(d => {
+    if (d.ticker && d.ticker.length) pintarTicker(d.ticker);
+    if (d.radio && window.__radioSet) window.__radioSet(d.radio);
+    const ul = $('#ultimas');
+    if (ul && d.notas && d.notas.length) {
+      ul.innerHTML = d.notas.filter(n => n.id !== id).slice(0, 6).map((n, i) => `<li><span class="ranking__n">${i + 1}</span><a href="${href(n)}">${esc(n.titulo)}</a></li>`).join('');
+      ul.closest('.widget').hidden = false;
+    }
+    const demo = $('.footer__demo');
+    if (demo && d.notas) demo.hidden = !d.notas.some(n => n.ejemplo);
+  });
+
+  if (id) {
+    traer('nota/' + encodeURIComponent(id) + '?v=1').then(d => { usarSecciones(d.secciones); pintarNota(d.nota); })
+      .catch(e => {
+        seo({ titulo: 'Nota no disponible', desc: 'Esta nota de ATR Noticias no está disponible.', url: urlCanon, robots: 'noindex, follow' });
+        if (e.status === 404) aviso('Esta nota ya no está disponible', 'Puede que la hayan sacado o que el link esté incompleto. Mirá las últimas noticias en la portada.');
+        else aviso('No pudimos cargar la nota', 'Revisá tu conexión y probá de nuevo en unos segundos.');
+      });
+  } else if (s && SEC[s]) {
+    seo({ titulo: SEC[s] + ' de Formosa', desc: `Las últimas noticias de ${SEC[s]} en ATR Noticias, el diario digital de Formosa.`, url: urlCanon + '?s=' + s });
+    pintarListado(SEC[s], 'Las últimas notas de la sección', 'notas?s=' + encodeURIComponent(s));
+  } else if (q) {
+    seo({ titulo: 'Buscar: ' + q, desc: 'Resultados de búsqueda en ATR Noticias.', url: urlCanon, robots: 'noindex, follow' });
+    pintarListado('Resultados para “' + q + '”', '', 'notas?q=' + encodeURIComponent(q));
+  } else {
+    seo({ titulo: 'Últimas noticias de Formosa', desc: 'Todas las noticias de ATR Noticias, de la más nueva a la más vieja.', url: urlCanon });
+    pintarListado('Últimas noticias', '', 'notas?x=1');
+  }
 })();
