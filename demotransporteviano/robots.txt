@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://transporteviano.tupaginaya.com.ar/sitemap.xml
