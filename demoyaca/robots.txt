@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://tusitiowebya.github.io/demoyaca/sitemap.xml
