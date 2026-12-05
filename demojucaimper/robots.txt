@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://jucaimper.tupaginaya.com.ar/sitemap.xml
