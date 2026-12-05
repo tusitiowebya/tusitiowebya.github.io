@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://fletesnorthe.tupaginaya.com.ar/sitemap.xml
