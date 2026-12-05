@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://plomeroaraya.tupaginaya.com.ar/sitemap.xml
