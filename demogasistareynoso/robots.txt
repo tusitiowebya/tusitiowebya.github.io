@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://gasistareynoso.tupaginaya.com.ar/sitemap.xml
