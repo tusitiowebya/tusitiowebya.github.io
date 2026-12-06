@@ -213,3 +213,5 @@ details p{padding-bottom:18px;color:var(--mut)}
   .hero{padding-top:92px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+
+.cert{margin:0;background:#fff;border-radius:var(--r);padding:10px;display:grid;gap:8px}.cert img{width:100%;height:auto;border-radius:calc(var(--r) - 4px)}.cert figcaption{color:var(--ink);font-size:.9rem;font-weight:600;text-align:center}
