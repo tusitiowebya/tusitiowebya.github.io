@@ -2,7 +2,9 @@
 'use strict';
 var WA='5493764887421',TALLES=['S','M','L','XL','XXL'],LS='yaca-pedido';
 var $=function(s){return document.querySelector(s)};
-var prods=[],cart=[];
+var prods=[],cart=[],PRECIO=9500,PROMO3=27000;
+function $$(n){return '$'+n.toLocaleString('es-AR')}
+function total(n){return Math.floor(n/3)*PROMO3+(n%3)*PRECIO}
 try{cart=JSON.parse(localStorage.getItem(LS)||'[]')}catch(e){cart=[]}
 function wa(t){return 'https://wa.me/'+WA+'?text='+encodeURIComponent(t)}
 function save(){try{localStorage.setItem(LS,JSON.stringify(cart))}catch(e){}}
@@ -46,6 +48,7 @@ document.querySelectorAll('.filtros button').forEach(function(b){b.onclick=funct
 function prod(id){return prods.filter(function(p){return p.id===id})[0]}
 function render(){
   var n=cart.reduce(function(a,i){return a+i.q},0);$('#cuenta').textContent=n;
+  var tt=$('#total');if(tt)tt.textContent=n?'Total: '+$$(total(n))+(n>=3?' (promo 3 x '+$$(PROMO3)+')':''):'';
   $('#vacio').style.display=cart.length?'none':'block';$('#enviar').disabled=!cart.length;
   $('#items').innerHTML=cart.map(function(i,k){var p=prod(i.id);if(!p)return '';
     return '<div class="it"><img src="'+p.foto+'" alt=""><div><b>'+esc(p.nombre)+'</b><br><small>Talle '+i.t+' · x'+i.q+'</small></div><button data-k="'+k+'" aria-label="Quitar">×</button></div>'}).join('');
@@ -57,7 +60,7 @@ function cerrar(){$('#drawer').classList.remove('open');$('#veil').classList.rem
 $('#abrirCarrito').onclick=abrir;$('#cerrar').onclick=cerrar;$('#veil').onclick=cerrar;
 $('#enviar').onclick=function(){
   var n=$('#pn').value.trim(),l=cart.map(function(i){var p=prod(i.id);return '• '+i.q+' x '+(p?p.nombre:i.id)+' – talle '+i.t}).join('\n');
-  window.open(wa('Hola YACA! '+(n?'Soy '+n+'. ':'')+'Quiero hacer este pedido:\n'+l+'\n¿Me confirmás precio, disponibilidad y forma de pago?'),'_blank','noopener');
+  window.open(wa('Hola YACA! '+(n?'Soy '+n+'. ':'')+'Quiero hacer este pedido:\n'+l+'\nTotal: '+$$(total(cart.reduce(function(a,i){return a+i.q},0)))+'\n¿Me confirmás disponibilidad y forma de pago?'),'_blank','noopener');
 };
 /* video */
 var v=$('#vid'),pb=$('#playvid');

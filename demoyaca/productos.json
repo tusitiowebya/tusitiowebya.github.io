@@ -4,20 +4,23 @@
   "nombre": "Boxer YACA Negro",
   "color": "Negro",
   "foto": "images/boxer-negro.jpg",
-  "desc": "Algodón 95% + elastano 5%, cinta negra con el cocodrilo YACA en relieve blanco."
+  "desc": "Algodón 95% + elastano 5%, cinta negra con el cocodrilo YACA en relieve blanco.",
+  "precio": 9500
  },
  {
   "id": "gris",
   "nombre": "Boxer YACA Gris melange",
   "color": "Gris",
   "foto": "images/boxer-gris.jpg",
-  "desc": "El mismo calce, en gris jaspeado. Cinta negra con logo YACA."
+  "desc": "El mismo calce, en gris jaspeado. Cinta negra con logo YACA.",
+  "precio": 9500
  },
  {
   "id": "blanco",
   "nombre": "Boxer YACA Blanco",
   "color": "Blanco",
   "foto": "images/boxer-blanco.jpg",
-  "desc": "Blanco con cinta negra YACA. Viene en su caja de presentación."
+  "desc": "Blanco con cinta negra YACA. Viene en su caja de presentación.",
+  "precio": 9500
  }
 ]
