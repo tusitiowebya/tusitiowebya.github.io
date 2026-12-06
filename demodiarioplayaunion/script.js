@@ -34,6 +34,10 @@
   $$('.chip').forEach(function(c){c.addEventListener('click',function(){
     $$('.chip').forEach(function(x){x.classList.remove('is-on')});c.classList.add('is-on');filtro=c.dataset.f;aplicar();
   })});
+  var mapa={'#regionales':'reg','#deportes':'dep','#policiales':'pol2'};
+  $$('a[href="#regionales"],a[href="#deportes"],a[href="#policiales"]').forEach(function(a){a.addEventListener('click',function(){
+    var f=mapa[a.getAttribute('href')];var c=document.querySelector('.chip[data-f="'+f+'"]');if(c)c.click();
+  })});
   $('#buscar').addEventListener('input',function(e){q=e.target.value.trim().toLowerCase();aplicar()});
 
   // formulario → WhatsApp

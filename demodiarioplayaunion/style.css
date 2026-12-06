@@ -30,7 +30,7 @@ h1,h2,h3{font-family:'Fraunces',Georgia,serif;line-height:1.12;letter-spacing:-.
 .aviso-demo{background:#FFF3DD;border-bottom:1px solid #f0d9ac;font-size:.82rem;color:#6a4a10;padding:8px 0}
 
 .kicker{display:inline-block;font:800 .72rem 'Figtree';letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:5px;color:#fff;margin-bottom:8px}
-.kicker--pol{background:var(--navy)}.kicker--soc{background:var(--sea)}
+.kicker--pol{background:var(--navy)}.kicker--soc{background:var(--sea)}.kicker--reg{background:#1f6f5c}.kicker--dep{background:#b8541a}.kicker--pol2{background:#8a1f2b}
 .eyebrow{display:block;font:800 .76rem 'Figtree';letter-spacing:.14em;text-transform:uppercase;color:var(--sea);margin-bottom:6px}
 .eyebrow--l{color:var(--sun)}
 
