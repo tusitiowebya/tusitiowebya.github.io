@@ -44,8 +44,8 @@ section{padding:72px 0}
 .hero__txt{max-width:640px;margin:0 auto;width:100%}
 .eyebrow{display:flex;align-items:center;gap:10px;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mint);font-weight:700;margin-bottom:18px}
 .eyebrow__bar{width:28px;height:3px;background:var(--hot);border-radius:2px;flex:none}
-.hero__brand{font-weight:800;font-size:clamp(2.3rem,10.5vw,4.2rem);line-height:1.02;margin:0 0 12px;color:#fff;text-wrap:balance}
-.hero h1{font-size:clamp(1.5rem,6.2vw,2.6rem);margin-bottom:18px;text-wrap:balance}
+.hero__brand{font-weight:800;font-size:clamp(1.9rem,8.2vw,4.2rem);overflow-wrap:anywhere;hyphens:auto;line-height:1.02;margin:0 0 12px;color:#fff;text-wrap:balance}
+.hero h1{font-size:clamp(1.5rem,6.2vw,2.6rem);margin-bottom:18px;overflow-wrap:anywhere;text-wrap:balance}
 .hero h1 em{font-style:normal;color:var(--mint);display:block}
 .hero__lead{color:#C4D5EC;font-size:1.05rem;max-width:52ch;margin-bottom:26px}
 .hero__cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:26px}
