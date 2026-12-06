@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://refrigeracionariel.tupaginaya.com.ar/sitemap.xml
