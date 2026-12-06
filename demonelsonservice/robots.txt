@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://nelsonservice.tupaginaya.com.ar/sitemap.xml
