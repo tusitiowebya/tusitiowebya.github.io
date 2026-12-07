@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://alfacerrajeria.tupaginaya.com.ar/sitemap.xml
