@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Dra. Tamara M. Scattone">
+  <circle cx="60" cy="60" r="57" fill="#22324A"/>
+  <circle cx="60" cy="60" r="51" fill="none" stroke="#C9A463" stroke-width="1.4"/>
+  <g fill="none" stroke="#C9A463" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M60 30v52M46 86h28M52 82h16"/>
+    <path d="M34 42h52"/>
+    <circle cx="60" cy="30" r="3.2" fill="#C9A463" stroke="none"/>
+    <path d="M38 42 29 62h18zM82 42l-9 20h18z" stroke-width="2.2"/>
+    <path d="M27 62a11 5 0 0 0 22 0M71 62a11 5 0 0 0 22 0" stroke-width="2.6"/>
+  </g>
+  <g fill="#C9A463" opacity=".9">
+    <path d="M22 78c4 8 11 13 19 15-3-5-9-11-19-15Z"/>
+    <path d="M98 78c-4 8-11 13-19 15 3-5 9-11 19-15Z"/>
+    <path d="M17 64c1 7 5 12 10 15-1-6-4-11-10-15Z"/>
+    <path d="M103 64c-1 7-5 12-10 15 1-6 4-11 10-15Z"/>
+  </g>
+</svg>

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://demotamarascattone.tupaginaya.com.ar/sitemap.xml
