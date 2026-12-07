@@ -13,7 +13,7 @@ h3{font-size:1.3rem;margin-bottom:.5rem}
 .narrow{width:min(760px,100% - 40px)}
 .eyebrow{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--lil-d);font-weight:700;margin-bottom:.8rem}
 .sub{color:var(--mut);max-width:60ch;margin-bottom:1.6rem}
-.tiny{font-size:.85rem;color:var(--mut);margin-top:.8rem}
+.tiny{font-size:.85rem;color:#4a4064;margin-top:.8rem}
 .center{text-align:center}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;padding:.95rem 1.6rem;border-radius:999px;border:2px solid var(--ink);cursor:pointer;font:inherit;font-weight:700;transition:transform .2s,background .2s}
 .btn:hover{transform:translateY(-2px);background:var(--lil-d);border-color:var(--lil-d)}
@@ -139,3 +139,4 @@ body{font-size:16px}
 .photos figure:nth-child(2){margin-top:1.2rem}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+.contact .tiny{color:#1D1530}
