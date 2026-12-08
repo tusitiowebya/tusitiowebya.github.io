@@ -1,5 +1,4 @@
 (function(){
-var WA='5493417436385';
 var CATS=[
 ["Organizaciones de la Sociedad Civil","Institucionalidad, participación, gestión, fortalecimiento y desarrollo de las OSC.","◎"],
 ["Sociedad, Gobierno y Política","Sociedad, Estado, políticas públicas, gestión gubernamental, participación ciudadana y democracia.","⚖"],
@@ -19,9 +18,6 @@ a.querySelector('.thumb').textContent=c[2];a.querySelector('small').textContent=
 }
 CATS.forEach(function(c,i){var b=document.createElement('button');b.className='tab';b.type='button';b.setAttribute('role','tab');b.textContent=c[0];b.onclick=function(){show(i)};tabs.appendChild(b)});
 show(0);
-var w=document.getElementById('wa1');w.href='https://wa.me/'+WA+'?text='+encodeURIComponent('Hola! Quiero consultar por la asesoría de Consultora DG.');
-document.getElementById('f').onsubmit=function(e){e.preventDefault();var d=e.target;
-window.open('https://wa.me/'+WA+'?text='+encodeURIComponent('Hola! Soy '+d.n.value+'. '+d.m.value),'_blank')};
 var bg=document.getElementById('burger'),nv=document.getElementById('nav');
 bg.onclick=function(){var o=nv.classList.toggle('open');bg.setAttribute('aria-expanded',o)};
 nv.onclick=function(e){if(e.target.tagName==='A'){nv.classList.remove('open');bg.setAttribute('aria-expanded',false)}};
