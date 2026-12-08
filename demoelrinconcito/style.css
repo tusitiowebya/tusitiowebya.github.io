@@ -135,3 +135,5 @@ details p{margin-top:8px;color:var(--mut)}
  .total .btn{width:100%;text-align:center}
 }
 @media(prefers-reduced-motion:reduce){.track{animation:none}html{scroll-behavior:auto}.rv{transition:none}}
+
+.tpyc{--tpyc-accent:#F0346E;--tpyc-accent-ink:#fff;--tpyc-font:"Figtree",sans-serif;--tpyc-bg:#fff;--tpyc-head:#FFF7EA;--tpyc-surface:#FFEFD6;--tpyc-ink:#2A1B3D;--tpyc-soft:#6B5A7B;--tpyc-line:rgba(42,27,61,.12);--tpyc-radius:14px;--tpyc-bubble:14px}
