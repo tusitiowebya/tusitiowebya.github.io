@@ -57,4 +57,4 @@ body{font-size:16px}
 .split{grid-template-columns:1fr;justify-items:center;text-align:center}.avatar{width:140px;height:140px;font-size:40px}
 }
 
-.hero h1 .h1-top{display:block;font-size:clamp(30px,6.4vw,64px);text-transform:uppercase;letter-spacing:.02em;line-height:1.05;color:var(--gold)}.hero h1 .h1-sub{display:block;font-size:clamp(18px,3vw,28px);font-weight:500;margin-top:14px;line-height:1.25;font-family:inherit}
+.hero h1 .h1-top{display:block;font-size:clamp(38px,10vw,80px);text-transform:uppercase;letter-spacing:.02em;line-height:1.05;color:var(--gold)}.hero h1 .h1-sub{display:block;font-size:clamp(16px,2.6vw,24px);font-weight:500;margin-top:14px;line-height:1.25;font-family:inherit}
