@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://tvdigital.tupaginaya.com.ar/sitemap.xml
