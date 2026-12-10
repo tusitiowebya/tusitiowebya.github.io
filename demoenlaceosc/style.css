@@ -58,3 +58,8 @@ body{font-size:16px}
 }
 
 .hero h1 .h1-top{display:block;font-size:clamp(28px,7.4vw,68px);overflow-wrap:break-word;text-transform:uppercase;letter-spacing:.01em;line-height:1.05;color:var(--gold)}.hero h1 .h1-sub{display:block;font-size:clamp(16px,2.6vw,24px);font-weight:500;margin-top:14px;line-height:1.25;font-family:inherit}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.subh{font-size:22px;margin:38px 0 16px;color:var(--navy)}
+.tools{list-style:none;padding:0;display:grid;gap:10px;margin-top:6px}.tools li{background:#fff;border:1px solid #dde6f0;border-left:4px solid var(--gold);border-radius:10px;padding:14px 18px;font-weight:600;color:var(--navy)}
+.redes{margin-top:18px}.redes a{color:var(--blue);font-weight:700}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}}
