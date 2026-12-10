@@ -6,12 +6,11 @@
 
   function val(g){var x=document.querySelector('[data-g='+g+'] [aria-pressed=true]');return x?x.textContent:''}
   function msg(){
-    var p=val('prenda'),t=val('talle'),l=val('local');
+    var p=val('prenda'),t=val('talle');
     var s='Hola Letty! Quiero consultar por '+p.toLowerCase()+'.';
     if(t==='No sé cuál soy')s+=' No sé bien mi talle, me orientás?';
     else if(t==='Más grande')s+=' Busco un talle más grande que 3XL.';
     else s+=' Mi talle es '+t+'.';
-    if(l!=='Me da igual')s+=' Me queda cómodo pasar por '+l+'.';
     s+=' Qué tenés disponible?';
     return s;
   }
