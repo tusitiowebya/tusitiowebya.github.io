@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://eeautomotriz.tupaginaya.com.ar/sitemap.xml
