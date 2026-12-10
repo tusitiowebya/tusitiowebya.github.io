@@ -3,16 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Diario Playa Unión: política, deportes y policiales Rawson</title>
-<meta name="description" content="Diario Playa Unión: política, regionales, sociales, deportes y policiales de Playa Unión y Rawson. Parte del mar en vivo y un canal directo para enviar tu noticia.">
-<meta name="keywords" content="Diario Playa Unión, noticias Playa Unión, noticias Rawson, noticias Chubut, política Rawson, sociales Playa Unión, diario digital Chubut">
+<title>Diario Playa Unión: noticias de Playa Unión y Rawson</title>
+<meta name="description" content="Diario digital de Playa Unión y Rawson, Chubut: política, policiales, sociales, deportes y regionales, con el estado del mar y la marea del día en vivo.">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="#0B2A4A">
+<meta name="theme-color" content="#0E2D4E">
 <link rel="canonical" href="https://tusitiowebya.github.io/demodiarioplayaunion/">
 
 <meta property="og:type" content="website">
-<meta property="og:title" content="Diario Playa Unión: política, regionales, sociales, deportes y policiales">
-<meta property="og:description" content="Lo que pasa en Playa Unión y Rawson: política, regionales, sociales, deportes, policiales y el parte del mar en vivo. Mandanos tu info por WhatsApp.">
+<meta property="og:title" content="Diario Playa Unión: lo que pasa en la villa y en Rawson">
+<meta property="og:description" content="Noticias de Playa Unión y Rawson, Chubut. Política, sociales, policiales y deportes, con la marea y el mar de hoy en vivo.">
 <meta property="og:url" content="https://tusitiowebya.github.io/demodiarioplayaunion/">
 <meta property="og:image" content="https://tusitiowebya.github.io/demodiarioplayaunion/images/og-image.jpg">
 <meta property="og:image:width" content="1200">
@@ -20,8 +19,8 @@
 <meta property="og:site_name" content="Diario Playa Unión">
 <meta property="og:locale" content="es_AR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Diario Playa Unión: política, regionales, sociales, deportes y policiales">
-<meta name="twitter:description" content="Política, regionales, sociales, deportes y policiales de Playa Unión y Rawson.">
+<meta name="twitter:title" content="Diario Playa Unión: lo que pasa en la villa y en Rawson">
+<meta name="twitter:description" content="Noticias de Playa Unión y Rawson, Chubut. Política, sociales, policiales y deportes, con la marea y el mar de hoy en vivo.">
 <meta name="twitter:image" content="https://tusitiowebya.github.io/demodiarioplayaunion/images/og-image.jpg">
 
 <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
@@ -30,20 +29,33 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600;700&family=Literata:ital,opsz,wght@0,7..72,400..800;1,7..72,400..600&display=swap" rel="stylesheet">
 
+<link rel="stylesheet" href="style.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "NewsMediaOrganization",
-  "name": "Diario Playa Unión",
-  "url": "https://tusitiowebya.github.io/demodiarioplayaunion/",
-  "logo": "https://tusitiowebya.github.io/demodiarioplayaunion/images/favicon-512.png",
-  "description": "Diario digital con política, regionales, sociales, deportes y policiales de Playa Unión y Rawson, Chubut.",
-  "areaServed": { "@type": "Place", "name": "Playa Unión, Rawson, Chubut, Argentina" },
-  "inLanguage": "es-AR",
-  "contactPoint": { "@type": "ContactPoint", "contactType": "newsroom", "telephone": "+54-9-280-470-8892", "availableLanguage": "es" }
+  "@graph": [
+    {
+      "@type": "NewsMediaOrganization",
+      "@id": "https://tusitiowebya.github.io/demodiarioplayaunion/#diario",
+      "name": "Diario Playa Unión",
+      "url": "https://tusitiowebya.github.io/demodiarioplayaunion/",
+      "logo": { "@type": "ImageObject", "url": "https://tusitiowebya.github.io/demodiarioplayaunion/images/favicon-512.png", "width": 512, "height": 512 },
+      "description": "Diario digital de Playa Unión y Rawson, Chubut: política, sociales, policiales, deportes y regionales.",
+      "areaServed": [{ "@type": "Place", "name": "Playa Unión, Rawson, Chubut" }, { "@type": "City", "name": "Rawson" }],
+      "contactPoint": { "@type": "ContactPoint", "contactType": "redacción", "telephone": "+54 9 280 470-8892", "availableLanguage": "es" },
+      "inLanguage": "es-AR"
+    },
+    {
+      "@type": "WebSite",
+      "name": "Diario Playa Unión",
+      "url": "https://tusitiowebya.github.io/demodiarioplayaunion/",
+      "inLanguage": "es-AR",
+      "publisher": { "@id": "https://tusitiowebya.github.io/demodiarioplayaunion/#diario" },
+      "potentialAction": { "@type": "SearchAction", "target": "https://tusitiowebya.github.io/demodiarioplayaunion/nota/?q={q}", "query-input": "required name=q" }
+    }
+  ]
 }
 </script>
 </head>
@@ -51,279 +63,369 @@
 
 <div class="readbar" id="readbar"></div>
 
+<!-- ══════════ TOPBAR ══════════ -->
 <div class="topbar">
   <div class="wrap topbar__in">
-    <span id="fecha">—</span>
-    <span class="topbar__clima" id="climaTop">Playa Unión · cargando clima…</span>
-    <a class="topbar__wa" href="#enviar">Mandá tu info</a>
+    <span class="topbar__fecha" id="fecha">—</span>
+    <span class="topbar__chip topbar__chip--clock"><b id="relojTop">--:--:--</b></span>
+    <a href="#mar" class="topbar__chip"><span class="topbar__muted">Playa Unión</span><b data-clima="temp">--°</b></a>
+    <a href="#mar" class="topbar__chip topbar__chip--marea"><span class="topbar__muted">Marea</span><b data-marea="corto">—</b></a>
+    <span class="topbar__chip topbar__chip--dolar"><span class="topbar__muted">Dólar</span><b id="dolarOficial">—</b><span class="topbar__sep">/</span><span class="topbar__muted">Blue</span><b id="dolarBlue">—</b></span>
   </div>
 </div>
 
-<header class="masthead" id="inicio">
-  <img src="images/logo-banner.jpg" alt="Diario Playa Unión: logo con micrófono, auriculares, barcos pesqueros y la escollera de Playa Unión" width="1800" height="750" fetchpriority="high">
-  <div class="masthead__fade"></div>
+<!-- ══════════ MASTHEAD ══════════ -->
+<header class="masthead">
+  <div class="wrap masthead__in">
+    <button class="masthead__btn masthead__btn--theme" id="themeBtn" aria-label="Cambiar modo claro / oscuro">
+      <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
+    </button>
+
+    <a href="./" class="brand" aria-label="Diario Playa Unión, portada">
+      <img class="brand__logo" src="images/logo-pu.png" alt="" width="64" height="64">
+      <span class="brand__txt"><span class="brand__diario">Diario</span><span class="brand__nombre">Playa <em>Unión</em></span></span>
+    </a>
+
+    <a class="masthead__btn masthead__btn--info" href="https://wa.me/5492804708892?text=Hola%21%20Les%20mando%20info%20para%20el%20diario%3A" data-wa="Hola! Les mando info para el diario:" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4.2-.4.7-1.4a.5.5 0 000-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.7 11.8 11.8 0 004.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 001.8-1.2 2.2 2.2 0 00.1-1.3c0-.1-.2-.2-.5-.3z"/></svg><span>Mandá tu info</span></a>
+  </div>
+  <p class="masthead__tag">Noticias de Playa Unión, Rawson y el valle inferior del río Chubut</p>
 </header>
 
-<nav class="nav" id="nav" aria-label="Secciones">
+<!-- ══════════ NAV ══════════ -->
+<nav class="nav" id="nav">
   <div class="wrap nav__in">
-    <a class="nav__brand" href="#inicio"><img src="images/favicon-180.png" alt="" width="34" height="34"><span>Diario <b>Playa Unión</b></span></a>
-    <button class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">Secciones</button>
-    <ul class="nav__links" id="navLinks">
-      <li><a href="#portada">Portada</a></li>
+    <button class="nav__burger" id="navBurger" aria-label="Abrir menú" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav__list" id="navList">
+      <li><a href="#inicio" class="active">Inicio</a></li>
+      <li><a href="#locales">Locales</a></li>
       <li><a href="#politica">Política</a></li>
-      <li><a href="#regionales">Regionales</a></li>
+      <li><a href="#policiales">Policiales</a></li>
       <li><a href="#sociales">Sociales</a></li>
       <li><a href="#deportes">Deportes</a></li>
-      <li><a href="#policiales">Policiales</a></li>
-      <li><a href="#mar">Parte del mar</a></li>
-      <li><a href="#audios">Audios</a></li>
-      <li><a href="#enviar">Enviá tu info</a></li>
-      <li><a href="#contacto">Contacto</a></li>
+      <li><a href="#regionales">Regionales</a></li>
     </ul>
+    <button class="nav__search" id="navSearch" aria-label="Buscar en el diario">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    </button>
   </div>
 </nav>
 
-<div class="aviso-demo"><div class="wrap">Demo de TuPaginaYa: las notas, títulos y horarios de esta portada son <b>ejemplos</b> para mostrar cómo queda el diario. Las fotos son de archivo. Se reemplazan por las tuyas.</div></div>
+<!-- ══════════ TICKER ══════════ -->
+<div class="ticker">
+  <div class="ticker__label"><span class="live-dot"></span> Último momento</div>
+  <div class="ticker__track"><div class="ticker__content" id="tickerContent"></div></div>
+</div>
 
-<main>
+<main id="inicio">
+<div class="wrap">
 
-<!-- BANNER SUPERIOR -->
-<aside class="wrap ad ad--top" aria-label="Espacio publicitario">
-  <a href="#anunciar"><span class="ad__tag">Publicidad</span><strong>Espacio para anunciantes · banner superior</strong><small>Tu marca arriba de la portada</small></a>
-</aside>
-
-<!-- PORTADA -->
-<section class="portada wrap reveal" id="portada">
-  <div class="portada__main">
-    <a class="lead" href="#politica">
-      <img src="images/atardecer.jpg" alt="Atardecer sobre el mar, imagen de archivo" loading="eager" width="1400" height="933">
-      <div class="lead__txt">
-        <span class="kicker kicker--pol">Política</span>
-        <h1>Noticias de Playa Unión y Rawson, contadas desde acá</h1>
-        <p>Diario Playa Unión reúne lo que pasa en el balneario y en Rawson: decisiones de gobierno, vida de los barrios, instituciones y gente. Esta es la nota principal: acá va la que vos elijas.</p>
-        <span class="lead__meta">Ejemplo de nota destacada · Redacción</span>
+  <!-- ══════════ PORTADA ══════════ -->
+  <section class="portada">
+    <article class="lead">
+      <a href="#locales" class="lead__media">
+        <img src="images/hero.jpg" alt="Lanchas amarillas de la flota costera varadas en el Puerto Rawson" width="1400" height="788">
+        <span class="lead__badge">Puerto Rawson</span>
+      </a>
+      <h1 class="lead__title"><a href="#locales">La flota amarilla vuelve a llenar el muelle del Puerto Rawson con la temporada de langostino</a></h1>
+      <p class="lead__excerpt">Las lanchas costeras retoman las descargas y el movimiento se siente en el puerto, en los camiones y en los comercios de la villa. Cómo se organiza el trabajo en el muelle durante el verano.</p>
+      <div class="byline">
+        <span class="byline__author">Redacción Diario Playa Unión</span>
+        <span class="byline__dot">·</span>
+        <span>Hace 35 minutos</span>
+        <span class="byline__dot">·</span>
+        <span>3 min de lectura</span>
       </div>
-    </a>
-    <div class="portada__duo">
-      <a class="card card--h" href="#sociales">
-        <img src="images/muelle.jpg" alt="Muelle sobre el mar, imagen de archivo" loading="lazy" width="1400" height="933">
-        <div><span class="kicker kicker--soc">Sociales</span><h3>La nota social del día va acá, con foto grande</h3><small>Ejemplo · hace 2 h</small></div>
-      </a>
-      <a class="card card--h" href="#politica">
-        <img src="images/prensa.jpg" alt="Fotógrafos de prensa cubriendo un evento, imagen de archivo" loading="lazy" width="1400" height="933">
-        <div><span class="kicker kicker--pol">Política</span><h3>Cobertura de una conferencia o sesión, con la voz de los protagonistas</h3><small>Ejemplo · hace 4 h</small></div>
-      </a>
-    </div>
-  </div>
-  <aside class="minuto" aria-label="Minuto a minuto">
-    <h2><span class="live"></span> Minuto a minuto</h2>
-    <ol>
-      <li><time>18:20</time><a href="#politica">Última hora: una línea corta para avisar lo que acaba de pasar</a></li>
-      <li><time>17:45</time><a href="#sociales">Aviso de la comunidad: cortes, actividades, campañas solidarias</a></li>
-      <li><time>16:30</time><a href="#politica">Declaraciones y comunicados oficiales, resumidos</a></li>
-      <li><time>15:10</time><a href="#sociales">Agenda del fin de semana en el balneario</a></li>
-      <li><time>13:55</time><a href="#mar">Cambio en el parte del mar y el viento</a></li>
-      <li><time>11:40</time><a href="#politica">Resumen de lo que se vota esta semana</a></li>
-    </ol>
-    <a class="minuto__wa" href="#enviar">¿Viste algo? Mandanos tu info →</a>
-    <a class="ad ad--side" href="#anunciar"><span class="ad__tag">Publicidad</span><strong>Tu aviso acá</strong></a>
-  </aside>
-</section>
+    </article>
 
-<!-- POLÍTICA -->
-<section class="seccion wrap reveal" id="politica">
-  <span id="regionales"></span><span id="deportes"></span><span id="policiales"></span>
-  <div class="seccion__head">
-    <div><span class="eyebrow">Secciones</span><h2>Política, Regionales, Sociales, Deportes y Policiales</h2></div>
-    <p>Las cinco secciones del diario en un solo lugar: elegí una y filtrás las notas, o buscá por palabra. Cada nota se carga desde tu panel.</p>
-  </div>
-  <div class="chips" role="group" aria-label="Filtrar notas">
-    <button class="chip is-on" data-f="todas">Todas</button>
-    <button class="chip" data-f="pol">Política</button>
-    <button class="chip" data-f="reg">Regionales</button>
-    <button class="chip" data-f="soc">Sociales</button>
-    <button class="chip" data-f="dep">Deportes</button>
-    <button class="chip" data-f="pol2">Policiales</button>
-    <input class="buscar" id="buscar" type="search" placeholder="Buscar en el diario…" aria-label="Buscar notas">
-  </div>
-  <div class="grid" id="notas">
-    <article class="nota" data-s="pol"><img src="images/prensa.jpg" alt="" loading="lazy" width="700" height="467"><div><span class="kicker kicker--pol">Política</span><h3>Sesión del Concejo: lo que se aprobó y lo que quedó pendiente</h3><p>Formato de nota con bajada de dos líneas que resume lo central y invita a leer.</p><small>Ejemplo · Redacción</small></div></article>
-    <article class="nota" data-s="pol"><img src="images/lectura.jpg" alt="" loading="lazy" width="700" height="467"><div><span class="kicker kicker--pol">Política</span><h3>Entrevista: la palabra de un dirigente local sobre el año que viene</h3><p>Notas de largo aliento, también en audio para escuchar desde el celular.</p><small>Ejemplo · Entrevista</small></div></article>
-    <article class="nota" data-s="reg"><img src="images/escollera.jpg" alt="" loading="lazy" width="700" height="467"><div><span class="kicker kicker--reg">Regionales</span><h3>Obras en la costanera: qué se anunció y en qué plazos</h3><p>Novedades de Rawson, Trelew, Puerto Madryn y el resto de Chubut, con la fuente citada.</p><small>Ejemplo · Redacción</small></div></article>
-    <article class="nota" data-s="reg"><img src="images/puerto.jpg" alt="" loading="lazy" width="700" height="467"><div><span class="kicker kicker--reg">Regionales</span><h3>Lo que pasa en la región: la nota de la semana</h3><p>Una mirada a lo que ocurre fuera del balneario y puede importarle al lector.</p><small>Ejemplo · Regionales</small></div></article>
-    <article class="nota" data-s="soc"><img src="images/costa.jpg" alt="" loading="lazy" width="700" height="467"><div><span class="kicker kicker--soc">Sociales</span><h3>Temporada en la playa: cómo se prepara el balneario</h3><p>Servicios, seguridad y actividades para vecinos y visitantes, todo en una sola nota.</p><small>Ejemplo · Redacción</small></div></article>
-    <article class="nota" data-s="soc"><img src="images/flota.jpg" alt="" loading="lazy" width="700" height="467"><div><span class="kicker kicker--soc">Sociales</span><h3>Gente de mar: historias del puerto y de quienes trabajan en él</h3><p>Perfiles y fotos de la comunidad que vive de y con el mar.</p><small>Ejemplo · Crónica</small></div></article>
-    <article class="nota" data-s="dep"><img src="images/muelle.jpg" alt="" loading="lazy" width="700" height="467"><div><span class="kicker kicker--dep">Deportes</span><h3>Fin de semana deportivo: resultados y agenda de los clubes</h3><p>Fútbol, pesca, náutica y actividades al aire libre, con resultados y próximas fechas.</p><small>Ejemplo · Deportes</small></div></article>
-    <article class="nota" data-s="dep"><img src="images/delfin.jpg" alt="" loading="lazy" width="700" height="467"><div><span class="kicker kicker--dep">Deportes</span><h3>Deporte en el mar: lo que se viene en la costa</h3><p>Torneos, salidas y propuestas para practicar deporte en Playa Unión.</p><small>Ejemplo · Deportes</small></div></article>
-    <article class="nota" data-s="pol2"><img src="images/atardecer.jpg" alt="" loading="lazy" width="700" height="467"><div><span class="kicker kicker--pol2">Policiales</span><h3>Parte policial del día: lo que informó la fuerza</h3><p>Información oficial, confirmada y sin sensacionalismo, citando siempre la fuente.</p><small>Ejemplo · Policiales</small></div></article>
-    <article class="nota" data-s="pol2"><img src="images/escollera.jpg" alt="" loading="lazy" width="700" height="467"><div><span class="kicker kicker--pol2">Policiales</span><h3>Recomendaciones de seguridad para vecinos y turistas</h3><p>Consejos útiles y avisos a la comunidad para una temporada tranquila.</p><small>Ejemplo · Policiales</small></div></article>
-  </div>
-  <p class="vacio" id="vacio" hidden>No hay notas con esa búsqueda. Probá con otra palabra.</p>
-</section>
+    <div class="portada__side">
+      <article class="sub">
+        <a href="#policiales" class="sub__media"><img src="images/policiales.jpg" alt="Edificio de Prefectura Naval en Rawson" loading="lazy"></a>
+        <div>
+          <span class="kicker kicker--policiales">Prefectura</span>
+          <h3><a href="#policiales">Prefectura pide revisar el parte del mar antes de salir a navegar por la boca del río</a></h3>
+          <span class="sub__time">Hace 1 hora</span>
+        </div>
+      </article>
+      <article class="sub">
+        <a href="#sociales" class="sub__media"><img src="images/sociales.jpg" alt="Monumento a las toninas en la costanera de Playa Unión" loading="lazy"></a>
+        <div>
+          <span class="kicker kicker--sociales">Costanera</span>
+          <h3><a href="#sociales">Las toninas de la costanera, el lugar elegido para la foto de fin de año de las escuelas</a></h3>
+          <span class="sub__time">Hace 2 horas</span>
+        </div>
+      </article>
 
-<!-- SOCIALES -->
-<section class="sociales reveal" id="sociales">
-  <div class="wrap sociales__in">
-    <div class="sociales__txt">
-      <span class="eyebrow eyebrow--l">Sección</span>
-      <h2>Sociales: la vida del barrio, con nombre y cara</h2>
-      <p>Cumpleaños, egresos, campañas solidarias, deportes, instituciones y reconocimientos. La parte del diario que la gente guarda y comparte por WhatsApp.</p>
-      <ul class="ticks">
-        <li>Galerías de fotos de cada evento</li>
-        <li>Agenda de actividades del fin de semana</li>
-        <li>Saludos y reconocimientos de la comunidad</li>
-        <li>Cada nota con su botón para compartir</li>
-      </ul>
-      <a class="btn btn--sun" href="#enviar">Quiero que mi evento salga en el diario</a>
-    </div>
-    <div class="sociales__rail" aria-label="Galería de ejemplo">
-      <figure><img src="images/costa.jpg" alt="Costa de piedras, imagen de archivo" loading="lazy" width="700" height="467"><figcaption>Galería de ejemplo</figcaption></figure>
-      <figure><img src="images/puerto.jpg" alt="Barcos en el puerto, imagen de archivo" loading="lazy" width="700" height="467"><figcaption>Barcos amarrados</figcaption></figure>
-      <figure><img src="images/muelle.jpg" alt="Muelle, imagen de archivo" loading="lazy" width="700" height="467"><figcaption>Postal del muelle</figcaption></figure>
-      <figure><img src="images/delfin.jpg" alt="Delfín saltando, imagen de archivo" loading="lazy" width="700" height="467"><figcaption>Vida marina</figcaption></figure>
-    </div>
-  </div>
-</section>
-
-<!-- BANNER MEDIO -->
-<aside class="wrap ad ad--mid" aria-label="Espacio publicitario">
-  <a href="#anunciar"><span class="ad__tag">Publicidad</span><strong>Espacio para anunciantes · banner entre secciones</strong><small>Comercios y servicios de Playa Unión y Rawson</small></a>
-</aside>
-
-<!-- PARTE DEL MAR -->
-<section class="mar wrap reveal" id="mar">
-  <div class="seccion__head">
-    <div><span class="eyebrow">Servicio al lector</span><h2>Parte del mar de Playa Unión</h2></div>
-    <p>Viento, temperatura y altura de olas en tiempo real para el balneario. Útil para salir a pescar, caminar la costa o decidir si hoy hay playa.</p>
-  </div>
-  <div class="mar__panel">
-    <div class="medidor" id="medidor">
-      <div class="medidor__item"><span>Temperatura</span><b id="mTemp">—</b></div>
-      <div class="medidor__item"><span>Viento</span><b id="mViento">—</b><small id="mDir"></small></div>
-      <div class="medidor__item"><span>Olas</span><b id="mOla">—</b><small id="mPer"></small></div>
-      <div class="medidor__item"><span>Cielo</span><b id="mCielo">—</b></div>
-    </div>
-    <div class="veredicto" id="veredicto" role="status">Consultando datos del mar…</div>
-    <p class="mar__fuente">Datos de Open-Meteo para las coordenadas de Playa Unión (Rawson). Es orientativo: ante dudas, consultá a Prefectura.</p>
-  </div>
-</section>
-
-<!-- AUDIOS -->
-<section class="audios reveal" id="audios">
-  <div class="wrap audios__in">
-    <img src="images/microfono.jpg" alt="Micrófono de estudio, imagen de archivo" loading="lazy" width="1400" height="933">
-    <div>
-      <span class="eyebrow eyebrow--l">Para escuchar</span>
-      <h2>El diario también se escucha</h2>
-      <p>El logo de Diario Playa Unión lleva micrófono y auriculares: la web deja un espacio para tus entrevistas, resúmenes de noticias y mensajes de audio, con reproductor integrado.</p>
-      <div class="player" id="player">
-        <button class="player__btn" id="playBtn" aria-label="Reproducir audio de ejemplo">▶</button>
-        <div class="player__info"><b>Resumen del día (ejemplo)</b><span id="playEstado">Cuando tengas tus audios, se cargan acá.</span></div>
-        <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="minuto">
+        <h4 class="minuto__head"><span class="live-dot"></span> Minuto a minuto</h4>
+        <ol class="minuto__list" id="minutoList"></ol>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- LA REDACCIÓN -->
-<section class="redaccion wrap reveal" id="redaccion">
-  <div class="seccion__head">
-    <div><span class="eyebrow">Sobre el diario</span><h2>Qué vas a encontrar</h2></div>
-    <p>Un diario hecho para Playa Unión, con cinco secciones: Política, Regionales, Sociales, Deportes y Policiales.</p>
-  </div>
-  <div class="cols">
-    <div class="col"><span class="num">01</span><h3>Política y Regionales</h3><p>Gobierno, Concejo y novedades de la región, con datos y citas textuales.</p></div>
-    <div class="col"><span class="num">02</span><h3>Sociales y Deportes</h3><p>La vida de la comunidad: eventos, personas, clubes y reconocimientos.</p></div>
-    <div class="col"><span class="num">03</span><h3>Policiales y servicio</h3><p>Información oficial, parte del mar y avisos útiles para quien vive o visita el balneario.</p></div>
-    <div class="col"><span class="num">04</span><h3>Los lectores participan</h3><p>Cualquiera puede mandar su info por WhatsApp y la redacción la verifica.</p></div>
-  </div>
-</section>
-
-<!-- ENVIAR INFO -->
-<section class="enviar reveal" id="enviar">
-  <div class="wrap enviar__in">
-    <div class="enviar__txt">
-      <span class="eyebrow eyebrow--l">Canal del lector</span>
-      <h2>Mandanos tu info</h2>
-      <p>¿Viste algo, tenés una foto o querés que se difunda una actividad? Completá y se abre WhatsApp con el mensaje armado hacia la redacción.</p>
-      <ul class="ticks">
-        <li>Sin registros ni cuentas</li>
-        <li>Podés adjuntar fotos y audios en el chat</li>
-        <li>La redacción verifica antes de publicar</li>
-      </ul>
+  <!-- ══════════ EL MAR HOY ══════════ -->
+  <section class="mar" id="mar" aria-labelledby="marTit">
+    <div class="mar__marea">
+      <header class="mar__head">
+        <h2 id="marTit">El mar hoy en Playa Unión</h2>
+        <p class="mar__estado"><b data-marea="estado">Cargando…</b> <span data-marea="prox"></span></p>
+      </header>
+      <div class="mar__curva">
+        <svg id="mareaCurva" viewBox="0 0 600 150" preserveAspectRatio="none" role="img" aria-label="Curva de la marea de hoy, de 0 a 24 horas"></svg>
+        <div class="mar__horas" aria-hidden="true"><span>0 h</span><span>6 h</span><span>12 h</span><span>18 h</span><span>24 h</span></div>
+      </div>
+      <ul class="mar__picos" id="mareaLista"></ul>
     </div>
-    <form class="form" id="form" novalidate>
-      <label>Tu nombre<input id="fNombre" type="text" autocomplete="name" placeholder="Nombre y apellido"></label>
-      <label>Tipo de info
-        <select id="fTipo">
-          <option>Noticia política</option>
-          <option>Noticia regional</option>
-          <option>Deportes</option>
-          <option>Policiales</option>
-          <option>Noticia social / evento</option>
-          <option>Aviso a la comunidad</option>
-          <option>Foto o video</option>
-          <option>Otra</option>
-        </select>
-      </label>
-      <label>Contanos<textarea id="fMsg" rows="4" placeholder="Qué pasó, dónde y cuándo"></textarea></label>
-      <p class="form__err" id="formErr" hidden>Completá tu nombre y lo que querés contar.</p>
-      <button class="btn btn--sun" type="submit">Enviar por WhatsApp</button>
+    <dl class="mar__datos">
+      <div><dt>Olas</dt><dd data-mar="olas">—</dd><span data-mar="periodo"></span></div>
+      <div><dt>Agua</dt><dd data-mar="agua">—</dd><span>temperatura del mar</span></div>
+      <div><dt>Viento</dt><dd data-clima="viento">—</dd><span data-clima="rumbo"></span></div>
+      <div><dt>Aire</dt><dd data-clima="temp">—</dd><span data-clima="estado"></span></div>
+    </dl>
+    <p class="mar__nota">Datos en vivo de Open-Meteo para la costa de Playa Unión. Son orientativos: para navegar, consultá la tabla de mareas del Servicio de Hidrografía Naval y a Prefectura.</p>
+  </section>
+
+  <!-- AD -->
+  <div class="adslot adslot--wide" id="adTop" data-slot="cabecera">
+    <span class="adslot__label">Espacio publicitario</span>
+    <span class="adslot__size">Banner de portada</span>
+  </div>
+
+  <div class="layout">
+  <div class="layout__main">
+
+    <!-- ══════════ LOCALES ══════════ -->
+    <section class="block" id="locales">
+      <header class="block__head"><h2>Locales</h2><a href="#" class="block__more">Ver todas</a></header>
+      <article class="wide">
+        <a href="#" class="wide__media"><img src="images/locales.jpg" alt="Costa de Playa Unión con gaviotas sobre la orilla" loading="lazy"></a>
+        <div class="wide__body">
+          <span class="kicker kicker--locales">Playa Unión</span>
+          <h3><a href="#">Playa Unión se prepara para el verano: limpieza de la costa y nuevos puestos de guardavidas</a></h3>
+          <p>Cuadrillas recorren la playa antes de la temporada y se definen los sectores con guardavidas. Qué tener en cuenta si vas con chicos o con mascotas.</p>
+          <span class="card__time">Hace 3 horas</span>
+        </div>
+      </article>
+      <div class="grid grid--3">
+        <article class="card">
+          <a href="#" class="card__media"><img src="images/costanera.jpg" alt="Rotonda y costanera de Playa Unión" loading="lazy"></a>
+          <span class="kicker kicker--locales">Costanera</span>
+          <h3><a href="#">Vecinos de la costanera piden reductores de velocidad en el tramo de la rotonda</a></h3>
+          <span class="card__time">Hace 4 horas</span>
+        </article>
+        <article class="card">
+          <a href="#" class="card__media"><img src="images/estacion.jpg" alt="Edificio de la ex estación de tren de Playa Unión" loading="lazy"></a>
+          <span class="kicker kicker--locales">Historia</span>
+          <h3><a href="#">Proponen un paseo con la historia del tren en el predio de la ex estación</a></h3>
+          <span class="card__time">Hace 5 horas</span>
+        </article>
+        <article class="card">
+          <a href="#" class="card__media"><img src="images/comercios.jpg" alt="Locales comerciales en Puerto Rawson" loading="lazy"></a>
+          <span class="kicker kicker--locales">Puerto Rawson</span>
+          <h3><a href="#">Comercios del Puerto Rawson extienden el horario durante la temporada</a></h3>
+          <span class="card__time">Ayer</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- ══════════ POLÍTICA + POLICIALES ══════════ -->
+    <div class="duo">
+      <section class="block block--compact" id="politica">
+        <header class="block__head block__head--sm"><h2>Política</h2><a href="#" class="block__more">Ver todas</a></header>
+        <article class="feat feat--politica">
+          <a href="#" class="feat__media"><img src="images/politica.jpg" alt="Edificio del Centro Cívico de Rawson" loading="lazy"></a>
+          <h3><a href="#">El Concejo Deliberante de Rawson trata el presupuesto municipal en la última sesión del año</a></h3>
+          <span class="card__time">Hace 2 horas</span>
+        </article>
+        <ul class="list">
+          <li><a href="#">Vecinalistas de Playa Unión piden una mesa de trabajo por el agua en verano</a><span>Hace 4 h</span></li>
+          <li><a href="#">Legislatura del Chubut: los proyectos que quedan para el período extraordinario</a><span>Hace 7 h</span></li>
+          <li><a href="#">Audiencia pública por el ordenamiento del frente costero</a><span>Ayer</span></li>
+          <li><a href="#">Rawson: cómo presentar un proyecto barrial ante el municipio</a><span>Hace 2 días</span></li>
+        </ul>
+      </section>
+
+      <section class="block block--compact" id="policiales">
+        <header class="block__head block__head--sm"><h2>Policiales</h2><a href="#" class="block__more">Ver todas</a></header>
+        <article class="feat feat--policiales">
+          <a href="#" class="feat__media"><img src="images/ruta3.jpg" alt="Ruta 3 a la altura de Rawson" loading="lazy"></a>
+          <h3><a href="#">Controles de alcoholemia en la Ruta 3 y en el acceso a Playa Unión durante el fin de semana</a></h3>
+          <span class="card__time">Hace 1 hora</span>
+        </article>
+        <ul class="list">
+          <li><a href="#">Piden no dejar objetos a la vista en los autos estacionados frente a la playa</a><span>Hace 3 h</span></li>
+          <li><a href="#">Buscan a los dueños de una bicicleta encontrada en la costanera</a><span>Hace 6 h</span></li>
+          <li><a href="#">Uso obligatorio de chaleco en embarcaciones chicas: lo que hay que saber</a><span>Ayer</span></li>
+          <li><a href="#">Recomendaciones para evitar estafas en alquileres de verano</a><span>Hace 2 días</span></li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- AD -->
+    <div class="adslot adslot--wide" id="adMid" data-slot="entre-notas">
+      <span class="adslot__label">Espacio publicitario</span>
+      <span class="adslot__size">Banner entre secciones</span>
+    </div>
+
+    <!-- ══════════ SOCIALES ══════════ -->
+    <section class="block" id="sociales">
+      <header class="block__head">
+        <h2>Sociales</h2>
+        <div class="rail__nav">
+          <button class="rail__btn" id="railPrev" aria-label="Anterior">‹</button>
+          <button class="rail__btn" id="railNext" aria-label="Siguiente">›</button>
+        </div>
+      </header>
+      <div class="rail" id="rail">
+        <article class="rail__card">
+          <a href="#" class="rail__media"><img src="images/atardecer.jpg" alt="Atardecer sobre el mar en Playa Unión" loading="lazy"></a>
+          <span class="kicker kicker--sociales">Lectores</span>
+          <h3><a href="#">Atardeceres en la villa: las fotos que mandaron los lectores esta semana</a></h3>
+          <span class="card__time">Hace 2 horas</span>
+        </article>
+        <article class="rail__card">
+          <a href="#" class="rail__media"><img src="images/flota.jpg" alt="Lanchas de la flota costera en el puerto" loading="lazy"></a>
+          <span class="kicker kicker--sociales">Puerto</span>
+          <h3><a href="#">Historias del puerto: familias que trabajan en la flota amarilla desde hace generaciones</a></h3>
+          <span class="card__time">Hace 5 horas</span>
+        </article>
+        <article class="rail__card">
+          <a href="#" class="rail__media"><img src="images/grua.jpg" alt="Carro y redes antiguas exhibidos en Playa Unión" loading="lazy"></a>
+          <span class="kicker kicker--sociales">Paseos</span>
+          <h3><a href="#">Las redes y el carro del Atlántico, un clásico para las fotos de quienes visitan la villa</a></h3>
+          <span class="card__time">Ayer</span>
+        </article>
+        <article class="rail__card">
+          <a href="#" class="rail__media"><img src="images/medios.jpg" alt="Edificio de un canal de televisión en Rawson" loading="lazy"></a>
+          <span class="kicker kicker--sociales">Instituciones</span>
+          <h3><a href="#">Agenda de fin de año: actos de colación y muestras abiertas en Rawson</a></h3>
+          <span class="card__time">Hace 2 días</span>
+        </article>
+        <article class="rail__card">
+          <a href="#" class="rail__media"><img src="images/puerto2.jpg" alt="Embarcaciones con redes en el Puerto Rawson" loading="lazy"></a>
+          <span class="kicker kicker--sociales">Cumpleaños</span>
+          <h3><a href="#">Saludos y cumpleaños: mandá tu mensaje y lo publicamos en Sociales</a></h3>
+          <span class="card__time">Hace 3 días</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- ══════════ DEPORTES ══════════ -->
+    <section class="block" id="deportes">
+      <header class="block__head"><h2>Deportes</h2><a href="#" class="block__more">Ver todas</a></header>
+      <div class="grid grid--3">
+        <article class="card card--big">
+          <a href="#" class="card__media"><img src="images/deportes.jpg" alt="Partido de fútbol nocturno" loading="lazy"></a>
+          <span class="kicker kicker--deportes">Fútbol</span>
+          <h3><a href="#">Liga del Valle: los equipos de Rawson definen su lugar en el cierre del torneo</a></h3>
+          <p>Resultados, próximos partidos y la tabla de la zona, actualizados durante el fin de semana.</p>
+          <span class="card__time">Hace 2 horas</span>
+        </article>
+        <article class="card">
+          <a href="#" class="card__media"><img src="images/basquet.jpg" alt="Partido de básquet" loading="lazy"></a>
+          <span class="kicker kicker--deportes">Básquet</span>
+          <h3><a href="#">Básquet: abren la escuelita de verano para chicos y chicas de la villa</a></h3>
+          <span class="card__time">Hace 6 horas</span>
+        </article>
+        <article class="card">
+          <a href="#" class="card__media"><img src="images/muelle.jpg" alt="Lanchas de colores en el Puerto Rawson" loading="lazy"></a>
+          <span class="kicker kicker--deportes">Pesca</span>
+          <h3><a href="#">Concurso de pesca variada de costa: inscripción abierta y categorías</a></h3>
+          <span class="card__time">Ayer</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- ══════════ REGIONALES ══════════ -->
+    <section class="block" id="regionales">
+      <header class="block__head"><h2>Regionales</h2><a href="#" class="block__more">Ver todas</a></header>
+      <article class="wide wide--reverse">
+        <a href="#" class="wide__media"><img src="images/regionales.jpg" alt="Río Chubut a su paso por Rawson" loading="lazy"></a>
+        <div class="wide__body">
+          <span class="kicker kicker--regionales">Valle inferior</span>
+          <h3><a href="#">Río Chubut: refuerzan los controles de calidad del agua en el valle inferior durante el verano</a></h3>
+          <p>Los muestreos se hacen en distintos puntos del río entre Gaiman, Trelew y Rawson. Dónde consultar los resultados.</p>
+          <span class="card__time">Hace 3 horas</span>
+        </div>
+      </article>
+      <ul class="list list--2col">
+          <li><a href="#">Trelew: obras de bacheo en los accesos a la ciudad</a><span>Hace 5 h</span></li>
+          <li><a href="#">Puerto Madryn arranca la temporada de playa con operativos de seguridad</a><span>Hace 8 h</span></li>
+          <li><a href="#">Gaiman: las casas de té preparan la temporada de verano</a><span>Ayer</span></li>
+          <li><a href="#">Chubut: cronograma de pagos a estatales del mes</a><span>Hace 2 días</span></li>
+      </ul>
+    </section>
+
+  </div><!-- /layout__main -->
+
+  <aside class="layout__side">
+    <div class="widget">
+      <h4 class="widget__title">Lo más leído</h4>
+      <ol class="ranking">
+        <li><span class="ranking__n">1</span><a href="#locales">La flota amarilla vuelve a llenar el muelle del Puerto Rawson</a></li>
+        <li><span class="ranking__n">2</span><a href="#policiales">Controles en la Ruta 3 y en el acceso a Playa Unión</a></li>
+        <li><span class="ranking__n">3</span><a href="#locales">Playa Unión se prepara para el verano</a></li>
+        <li><span class="ranking__n">4</span><a href="#politica">El Concejo de Rawson trata el presupuesto municipal</a></li>
+        <li><span class="ranking__n">5</span><a href="#sociales">Las toninas, el lugar elegido para la foto de fin de año</a></li>
+      </ol>
+    </div>
+
+    <div class="adslot adslot--side" id="adSide" data-slot="lateral">
+      <span class="adslot__label">Espacio publicitario</span>
+      <span class="adslot__size">300 × 300</span>
+    </div>
+
+    <!-- CANAL DEL LECTOR -->
+    <form class="widget widget--info" id="info" data-wa-form>
+      <h4 class="widget__title">Mandanos tu info</h4>
+      <p>¿Pasó algo en tu barrio? ¿Tenés una foto, un corte de calle o una actividad para difundir? Escribilo acá y se abre WhatsApp con el mensaje listo para la redacción.</p>
+      <label>Qué pasó<textarea name="que" rows="3" maxlength="400" required placeholder="Ej: se cortó la luz en la calle..."></textarea></label>
+      <label>Dónde<input name="donde" maxlength="80" placeholder="Barrio, calle o lugar"></label>
+      <label>Tu nombre <small>(opcional)</small><input name="nombre" maxlength="60" autocomplete="name"></label>
+      <button type="submit"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4.2-.4.7-1.4a.5.5 0 000-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.7 11.8 11.8 0 004.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 001.8-1.2 2.2 2.2 0 00.1-1.3c0-.1-.2-.2-.5-.3z"/></svg>Enviar por WhatsApp</button>
+      <span class="widget__src">Las fotos y los audios los mandás después, en el mismo chat.</span>
     </form>
-  </div>
-</section>
-
-<!-- FAQ -->
-<section class="faq wrap reveal" id="faq">
-  <div class="seccion__head"><div><span class="eyebrow">Preguntas</span><h2>Preguntas frecuentes</h2></div></div>
-  <details><summary>¿Cómo mando una noticia o una foto?</summary><p>Con el formulario de esta página o directo por WhatsApp. Si tenés fotos o audios, los adjuntás en el chat.</p></details>
-  <details><summary>¿Quién escribe las notas?</summary><p>La redacción de Diario Playa Unión. Las notas de esta demo son de ejemplo, para mostrar el formato.</p></details>
-  <details><summary>¿Se pueden publicar comunicados y agenda?</summary><p>Sí. Hay lugar para comunicados de instituciones, agenda de eventos y avisos de la comunidad.</p></details>
-  <details><summary>¿Puedo anunciar en el diario?</summary><p>Sí. La web tiene espacios de banners para anunciantes: arriba de la portada, entre secciones y en la columna lateral.</p></details>
-  <details><summary>¿Cómo se actualiza la web?</summary><p>Con TuPaginaYa, el diario queda online con dominio .com.ar, hosting y hasta 5 cambios por mes incluidos.</p></details>
-</section>
-
-<!-- ANUNCIAR -->
-<section class="anunciar wrap reveal" id="anunciar">
-  <div class="seccion__head">
-    <div><span class="eyebrow">Publicidad</span><h2>Anunciá en Diario Playa Unión</h2></div>
-    <p>Espacios fijos para que comercios, servicios e instituciones lleguen a quienes leen el diario. Ejemplo de cómo se ven los banners en la web.</p>
-  </div>
-  <div class="anunciar__grid">
-    <div class="ad ad--demo ad--wide"><span class="ad__tag">Banner superior</span><strong>Franja de ancho completo</strong><small>Arriba de la portada, visible al entrar</small></div>
-    <div class="ad ad--demo"><span class="ad__tag">Banner entre secciones</span><strong>Franja intermedia</strong><small>Entre las notas y el parte del mar</small></div>
-    <div class="ad ad--demo"><span class="ad__tag">Banner lateral</span><strong>Cuadro en la columna</strong><small>Junto al minuto a minuto</small></div>
-  </div>
-  <p class="anunciar__cta"><a class="btn btn--sun" href="https://wa.me/5492804708892?text=Hola%20Diario%20Playa%20Uni%C3%B3n%2C%20quiero%20anunciar%20en%20el%20diario." target="_blank" rel="noopener">Consultar por publicidad</a></p>
-</section>
-
-<!-- CONTACTO -->
-<section class="contacto wrap reveal" id="contacto">
-  <div class="contacto__box">
-    <div>
-      <span class="eyebrow eyebrow--l">Redacción</span>
-      <h2>Hablemos</h2>
-      <p>Playa Unión, Rawson, Chubut. Escribinos por WhatsApp: es la vía más rápida para noticias, publicidad y saludos.</p>
-    </div>
-    <div class="contacto__acts">
-      <a class="btn btn--sun" id="waMain" href="https://wa.me/5492804708892?text=Hola%20Diario%20Playa%20Uni%C3%B3n%2C%20les%20escribo%20desde%20la%20web." target="_blank" rel="noopener">Escribir por WhatsApp</a>
-      <a class="btn btn--ghost" href="#portada">Volver a la portada</a>
-    </div>
-  </div>
-</section>
-
+  </aside>
+  </div><!-- /layout -->
+</div><!-- /wrap -->
 </main>
 
-<footer class="foot">
-  <div class="wrap foot__in">
-    <div class="foot__col"><img src="images/favicon-180.png" alt="" width="56" height="56"><p>Diario Playa Unión<br>Política, regionales, sociales, deportes y policiales de Rawson, Chubut.</p></div>
-    <div class="foot__col"><b>Secciones</b><a href="#politica">Política</a><a href="#regionales">Regionales</a><a href="#sociales">Sociales</a><a href="#deportes">Deportes</a><a href="#policiales">Policiales</a><a href="#mar">Parte del mar</a><a href="#audios">Audios</a></div>
-    <div class="foot__col"><b>Diario</b><a href="#redaccion">Qué encontrás</a><a href="#enviar">Enviá tu info</a><a href="#faq">Preguntas</a><a href="#contacto">Contacto</a></div>
+<!-- ══════════ FOOTER ══════════ -->
+<footer class="footer">
+  <div class="wrap footer__in">
+    <div class="footer__col footer__brand">
+      <span class="brand brand--footer">
+        <img class="brand__logo" src="images/logo-pu.png" alt="" width="48" height="48" loading="lazy">
+        <span class="brand__txt"><span class="brand__diario">Diario</span><span class="brand__nombre">Playa <em>Unión</em></span></span>
+      </span>
+      <p>El diario digital de Playa Unión y Rawson, Chubut. Política, sociales, policiales, deportes y lo que pasa en la villa y en el valle.</p>
+    </div>
+    <div class="footer__col">
+      <h5>Secciones</h5>
+      <a href="#locales">Locales</a>
+      <a href="#politica">Política</a>
+      <a href="#policiales">Policiales</a>
+      <a href="#sociales">Sociales</a>
+      <a href="#deportes">Deportes</a>
+      <a href="#regionales">Regionales</a>
+    </div>
+    <div class="footer__col">
+      <h5>El diario</h5>
+      <a href="#mar">El mar hoy</a>
+      <a href="https://wa.me/5492804708892?text=Hola%21%20Quiero%20publicitar%20en%20Diario%20Playa%20Uni%C3%B3n" data-wa="Hola! Quiero publicitar en Diario Playa Unión" target="_blank" rel="noopener">Publicidad</a>
+      <a href="contacto/">Contacto</a>
+      <a href="quienes-somos/">Quiénes somos</a>
+      <a href="privacidad/">Privacidad</a>
+    </div>
   </div>
-  <div class="wrap foot__bar">© 2026 Diario Playa Unión · Diseñado por <a href="https://tupaginaya.com.ar" target="_blank" rel="noopener">TuPaginaYa</a> · Fotos de archivo: Pexels</div>
+  <div class="wrap footer__bottom">
+    <span>© <span id="anio"></span> Diario Playa Unión · Rawson, Chubut, Argentina.</span>
+    <a href="https://tupaginaya.com.ar" target="_blank" rel="noopener">Diseñado por TuPaginaYa</a>
+  </div>
+  <div class="wrap footer__demo">Sitio de muestra: las notas son ejemplos y se reemplazan desde el panel de cargas. El tiempo, la marea, las olas, el dólar y el reloj son datos reales. Fotos de Wikimedia Commons: Tipicad, Antur y Roberto De Los Rios (dominio público / CC0), Gobierno del Chubut (CC BY 2.0), Katherinemanquepan, Gonce, rodoluca y littletroll (CC BY-SA).</div>
 </footer>
-
-<a class="wa-float" href="https://wa.me/5492804708892?text=Hola%20Diario%20Playa%20Uni%C3%B3n%2C%20les%20escribo%20desde%20la%20web." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">WhatsApp</a>
 
 <script src="script.js"></script>
 </body>
