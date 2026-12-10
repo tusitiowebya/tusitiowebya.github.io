@@ -110,3 +110,4 @@ body{font-size:16px}
 .shots{align-items:start}.shots img{height:auto;aspect-ratio:auto;object-fit:initial}
 .shots.two img{height:auto}.prod img{height:auto;aspect-ratio:4/3}.shot.wide img,.shot.banner img{height:auto}
 .prod img.port{object-position:center 35%}
+.center .cta{justify-content:center}
