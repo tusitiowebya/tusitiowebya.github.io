@@ -428,13 +428,5 @@
         a.addEventListener("mousemove", function (e) { fx(e.clientX + 200); fy(e.clientY); });
       });
     }
-    $$(".plan").forEach(function (p) {
-      p.addEventListener("mousemove", function (e) {
-        var r = p.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-        p.style.setProperty("--mx", x * 100 + "%"); p.style.setProperty("--my", y * 100 + "%");
-        gsap.to(p, { rotateY: (x - 0.5) * 8, rotateX: (0.5 - y) * 8, transformPerspective: 1200, duration: 0.6, ease: "power3" });
-      });
-      p.addEventListener("mouseleave", function () { gsap.to(p, { rotateY: 0, rotateX: 0, duration: 0.8, ease: "power3" }); });
-    });
   }
 })();

@@ -142,7 +142,7 @@ const html = `<!doctype html>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${SITE.url}/">
 <meta name="robots" content="${PROD ? 'index, follow, max-image-preview:large' : 'noindex, nofollow'}">
-<meta name="theme-color" content="#06041A">
+<meta name="theme-color" content="#0B0B0C">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_AR">
 <meta property="og:site_name" content="TuPaginaYa">
@@ -161,7 +161,7 @@ const html = `<!doctype html>
 <link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap">
 <link rel="preload" as="image" href="img/hero/d-base.webp" media="(min-width: 761px)">
 <link rel="preload" as="image" href="img/hero/m-base.webp" media="(max-width: 760px)">
 <link rel="stylesheet" href="assets/chat.css?v=${ASSET_V}">
@@ -177,8 +177,6 @@ if(lite)d.classList.add('lite');if(matchMedia('(prefers-reduced-motion: reduce)'
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
 <canvas id="nebula" aria-hidden="true"></canvas>
-<div class="grain" aria-hidden="true"></div>
-<div class="cursor" aria-hidden="true"><i></i></div>
 
 <div class="loader" aria-hidden="true">
   <img src="brand/symbol.svg" alt="" width="56" height="56">
@@ -208,7 +206,6 @@ if(lite)d.classList.add('lite');if(matchMedia('(prefers-reduced-motion: reduce)'
 <section class="hero" id="hero">
   <div class="hero-pin">
     <div class="hero-copy">
-      <p class="prompt"><span>tupaginaya.com.ar</span><span class="sep">·</span><span>${N} webs en vivo en Argentina</span></p>
       <h1><span class="h1-a">Páginas web premium</span> <span class="h1-b">para tu negocio,</span> <span class="ya">online en 48&nbsp;h.</span></h1>
       <p class="lead">Diseñamos la web de tu negocio a medida, para cualquier rubro y en toda Argentina: con movimiento, WhatsApp, catálogo y un chat que atiende 24/7. Primero ves la demo gratis; pagás solo si te gusta.</p>
       <div class="cta-row">
@@ -261,7 +258,6 @@ if(lite)d.classList.add('lite');if(matchMedia('(prefers-reduced-motion: reduce)'
 
 <!-- ============ RESPUESTA ============ -->
 <section class="answer" aria-labelledby="ans-t">
-  <p class="mono answer-k">la respuesta</p>
   <h2 id="ans-t" class="words">Menos de lo que pensás: <em>${money(PLANES[0].activation)}</em> de activación y <em>${money(PLANES[0].monthly)}</em> por mes.</h2>
   <p class="lead">Dominio .com.ar, hosting, soporte, chat 24/7 y 5 cambios por mes incluidos. Y la demo, gratis: la ves antes de pagar nada.</p>
   <a class="btn btn-glow" href="#planes"><span>Ver qué incluye cada plan</span>${ICON.arrow}</a>
@@ -281,7 +277,6 @@ if(lite)d.classList.add('lite');if(matchMedia('(prefers-reduced-motion: reduce)'
 <section class="proc" id="proceso" aria-labelledby="proc-t">
   <div class="proc-pin">
     <div class="proc-l">
-      <p class="prompt"><span>#proceso</span><span class="sep">·</span><span>todo por WhatsApp</span></p>
       <h2 id="proc-t">De tu mensaje a tu web online, <span class="ya">en 48 horas.</span></h2>
       <div class="clock" aria-hidden="true"><span class="clock-n">00</span><span class="clock-u">h</span></div>
     </div>
@@ -296,7 +291,6 @@ if(lite)d.classList.add('lite');if(matchMedia('(prefers-reduced-motion: reduce)'
 <section class="bot" id="asistente" aria-labelledby="bot-t">
   <div class="bot-pin">
     <div class="bot-txt">
-      <p class="prompt"><span>#asistente</span><span class="sep">·</span><span>incluido en los dos planes</span></p>
       <h2 id="bot-t">Tu web atiende sola, 24/7. <span class="ya">Vos solo confirmás la venta.</span></h2>
       <p class="lead">Un asistente de chat responde al instante las preguntas de siempre de tu rubro y, cuando el cliente está listo, te lo pasa por WhatsApp con su nombre y lo que necesita.</p>
       <ul class="ticks">
@@ -310,10 +304,10 @@ if(lite)d.classList.add('lite');if(matchMedia('(prefers-reduced-motion: reduce)'
       <div class="ph-head"><img src="brand/icon-192.png" alt="" width="32" height="32"><div><b>TuPaginaYa</b><span>En línea · 24 h</span></div></div>
       <div class="ph-body">
         <p class="mono ph-time">23:47 · ejemplo</p>
-        <div class="msg in">¡Hola! 👋 ¿Querés saber cuánto sale tu web o pedir la demo gratis?</div>
-        <div class="msg out">💰 Precios y planes</div>
+        <div class="msg in">¡Hola! ¿Querés saber cuánto sale tu web o pedir la demo gratis?</div>
+        <div class="msg out">Precios y planes</div>
         <div class="msg in">El Plan Profesional cuesta ${money(PLANES[0].monthly)} por mes + ${money(PLANES[0].activation)} de activación. Sin permanencia.</div>
-        <div class="msg out">🎁 Quiero mi demo gratis</div>
+        <div class="msg out">Quiero mi demo gratis</div>
         <div class="msg in">¡Genial! ¿Cómo se llama tu negocio y de qué rubro es?</div>
         <div class="msg out">Panadería, en Lanús</div>
         <div class="handoff">${ICON.wa}<div><b>Te llega a tu WhatsApp</b><span>Rubro: Panadería · Zona: Lanús · Quiere: demo gratis</span></div></div>
@@ -325,7 +319,6 @@ if(lite)d.classList.add('lite');if(matchMedia('(prefers-reduced-motion: reduce)'
 <!-- ============ RUBROS ============ -->
 <section class="rub" aria-labelledby="rub-t">
   <div class="wrap">
-    <p class="prompt"><span>/rubros</span></p>
     <h2 id="rub-t">Hecha para tu rubro.</h2>
     <p class="lead">No es lo mismo vender herramientas que atender pacientes. Pasá por cada rubro y mirá una web real.</p>
     <ul class="rub-list">
@@ -338,7 +331,6 @@ if(lite)d.classList.add('lite');if(matchMedia('(prefers-reduced-motion: reduce)'
 <!-- ============ PLANES ============ -->
 <section class="plans" id="planes" aria-labelledby="plans-t">
   <div class="wrap">
-    <p class="prompt"><span>/planes</span><span class="sep">·</span><span>sin permanencia</span></p>
     <h2 id="plans-t">Dos planes. <span class="ya">Todo incluido.</span></h2>
     <div class="plan-grid">
       ${PLANES.map((p) => `
@@ -361,7 +353,6 @@ if(lite)d.classList.add('lite');if(matchMedia('(prefers-reduced-motion: reduce)'
 <section class="faq" id="faq" aria-labelledby="faq-t">
   <div class="wrap faq-wrap">
     <div>
-      <p class="prompt"><span>/preguntas-frecuentes</span></p>
       <h2 id="faq-t">Lo que todos preguntan.</h2>
       <a class="btn btn-ghost" href="${PROD_URL('/preguntas-frecuentes/')}"><span>Ver todas</span>${ICON.arrow}</a>
     </div>
@@ -374,7 +365,6 @@ if(lite)d.classList.add('lite');if(matchMedia('(prefers-reduced-motion: reduce)'
 <!-- ============ CIERRE ============ -->
 <section class="end" id="demo" aria-labelledby="end-t">
   <div class="end-orb" aria-hidden="true"></div>
-  <p class="mono end-k">es el tipo de web que tu negocio necesita</p>
   <h2 id="end-t">Tu negocio también<br>puede tener <span class="ya">una así.</span></h2>
   <form class="urlbar" id="urlbar" autocomplete="off">
     <div class="urlbar-top" aria-hidden="true"><i></i><i></i><i></i><div class="urlbar-url">${ICON.lock}https://www.<b id="urlName">tunegocio</b>.com.ar</div></div>
@@ -437,7 +427,10 @@ write('index.html', htmlOut);
 const AD = PROD ? 'home-v4/' : '';
 for (const f of ['v4.css', 'v4.js', 'nebula.js']) copy(path.join(ROOT, 'src', f), `${AD}assets/${f}`);
 for (const f of ['chat.js', 'chat.css']) copy(path.join(CHAT_KIT, f), `${AD}assets/${f}`);
+/* chat sin emojis (regla anti AI slop del handoff) */
+const EMOJI = /(?:\p{Extended_Pictographic}|\u200d|\ufe0f)+\s?/gu;
 write(`${AD}assets/chat-tpy.js`, fs.readFileSync(path.join(V3, 'src/assets/chat-tpy.js'), 'utf8')
+  .replace(EMOJI, '')
   .replace('"/brand/icon-192.png"', `"${BR}icon-192.png"`)
   .replace('/*__DATA__*/null', JSON.stringify({
     wa: SITE.waNumber,

@@ -54,16 +54,16 @@ function start() {
         vec2 m = (uMouse - 0.5) * vec2(asp, 1.0);
         vec2 q = vec2(fbm(p * 1.6 + vec2(t, -t * 0.6) + uScroll * 0.25), fbm(p * 1.6 + vec2(-t * 0.7, t) + 4.0));
         float n = fbm(p * 2.2 + q * 1.8 + m * 0.25 - vec2(0.0, uScroll * 0.4));
-        vec3 bg = vec3(0.024, 0.016, 0.102);
-        vec3 violet = vec3(0.486, 0.361, 1.0);
-        vec3 mag = vec3(0.757, 0.231, 0.541);
-        vec3 blue = vec3(0.239, 0.427, 1.0);
+        vec3 bg = vec3(0.043, 0.043, 0.047);
+        vec3 violet = vec3(0.46, 0.45, 0.43);
+        vec3 mag = vec3(0.62, 0.36, 0.20);
+        vec3 blue = vec3(0.36, 0.37, 0.40);
         float hue = 0.5 + 0.5 * sin(uScroll * 1.3 + q.x * 3.0);
         vec3 tint = mix(mix(violet, mag, hue), blue, smoothstep(0.55, 1.0, q.y));
-        float glow = smoothstep(0.42, 0.95, n) * 0.55;
+        float glow = smoothstep(0.42, 0.95, n) * 0.30;
         float spot = exp(-3.2 * length(p - m * 0.5)) * 0.10;
         vec3 col = bg + tint * (glow + spot);
-        col += vec3(1.0, 0.75, 0.95) * pow(max(0.0, n - 0.72), 3.0) * 1.6;
+        col += vec3(1.0, 0.93, 0.85) * pow(max(0.0, n - 0.72), 3.0) * 0.8;
         col *= 1.0 - 0.55 * length(p * vec2(0.8, 1.1));
         gl_FragColor = vec4(col, 1.0);
       }`,
@@ -99,7 +99,7 @@ function start() {
       }`,
     fragmentShader: `
       varying float vA;
-      void main(){ float d = length(gl_PointCoord - 0.5); if (d > 0.5) discard; gl_FragColor = vec4(vec3(1.0, 0.92, 1.0), vA * (1.0 - d * 2.0)); }`,
+      void main(){ float d = length(gl_PointCoord - 0.5); if (d > 0.5) discard; gl_FragColor = vec4(vec3(1.0, 0.97, 0.92), vA * (1.0 - d * 2.0)); }`,
   });
   scene.add(new THREE.Points(sg, smat));
 
