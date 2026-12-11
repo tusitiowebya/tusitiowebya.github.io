@@ -111,3 +111,5 @@ body{font-size:16px}
 .shots.two img{height:auto}.prod img{height:auto;aspect-ratio:4/3}.shot.wide img,.shot.banner img{height:auto}
 .prod img.port{object-position:center 35%}
 .center .cta{justify-content:center}
+
+.contacto-hl{background:linear-gradient(160deg,#021f3b,var(--navy) 60%,var(--blue));color:#fff;padding:84px 0}.contacto-hl h2{color:#fff;font-size:clamp(30px,5vw,46px)}.contacto-hl .sub{color:#fff;opacity:.9}.btn.gold-hl{background:var(--gold);color:#04294d;font-size:18px;padding:16px 30px;word-break:break-all}.contacto-hl .redes a{color:#fff}.contacto-hl .redes a:hover{color:var(--gold)}
