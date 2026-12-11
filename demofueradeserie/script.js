@@ -20,7 +20,7 @@
   function setT(id,val,def){var e=$(id);e.textContent=val||def;e.classList.toggle('empty',!val&&!!def&&def!=='')}
   function msg(){
     var dest=$('#fDestino').value.trim(),mes=sel.value,nom=$('#fNombre').value.trim();
-    var m='Hola Marcelo'+(nom?', soy '+nom:'')+'. Vi la web de Fuera de Serie Viajes y quiero consultar un viaje.\n';
+    var m='Hola'+(nom?', soy '+nom:'')+'. Vi la web de Fuera de Serie Viajes y quiero consultar un viaje.\n';
     m+='Tipo: '+(st.tipo||'todavía no lo sé')+'\n';
     m+='Duración: '+(st.dur||'a definir')+'\n';
     m+='Destino: '+(dest||'a definir (necesito ayuda para elegir)')+'\n';
@@ -92,7 +92,7 @@
     var n=$('#cNombre').value.trim(),t=$('#cMsg').value.trim(),er=$('#cErr');
     if(!n||!t){er.hidden=false;return}
     er.hidden=true;
-    var m='Hola Marcelo, soy '+n+'. Vi la web de Fuera de Serie Viajes. '+t;
+    var m='Hola, soy '+n+'. Vi la web de Fuera de Serie Viajes. '+t;
     window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(m),'_blank','noopener');
   });
 })();
