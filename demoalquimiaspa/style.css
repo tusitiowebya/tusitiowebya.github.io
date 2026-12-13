@@ -285,3 +285,5 @@ details p{padding-bottom:18px;color:var(--mut)}
 .gal figure.ph{aspect-ratio:3/4;background:#E9D6AE}
 .gal .ph img{width:100%;height:100%}
 .access .ph{border-radius:6px}
+.btn-line{background:transparent;border-color:var(--gold);color:var(--cocoa)}
+.btn-line:hover{background:var(--gold);color:#fff}
