@@ -257,3 +257,31 @@ details p{padding-bottom:18px;color:var(--mut)}
   .menu a{font-size:.84rem}
 }
 @media(min-width:1100px){.cats{grid-template-columns:repeat(4,1fr)}.cats-dark{grid-template-columns:repeat(3,1fr)}}
+
+/* v3: paleta beige/arena/manteca + fotos completas */
+:root{--cream:#F1E6D0;--cream2:#FBF7EE;--blush:#F3E8D3;--cocoa:#6A5442;--cocoa2:#7D6753;--ink:#4A3B30;--mut:#7E6C5E}
+.sec-cocoa{background:#EADCC2;color:var(--ink)}
+.sec-cocoa h2,.pillars h3,.cats-dark .cat h3,.tech-media h3{color:var(--cocoa)}
+.sec-cocoa .sub,.cats-dark .cat p,.pillars p{color:var(--mut)}
+.sec-cocoa .kicker,.pillars b,.stars{color:#8A6428}
+.cats-dark .cat{background:#FBF7EE;border-color:rgba(184,138,68,.3);border-top-color:var(--gold)}
+.cats-dark .more{color:#8A6428;border-color:#8A6428}
+.tech-media{background:rgba(255,255,255,.55)}
+.tech-media .pills li{color:var(--cocoa);border-color:var(--gold)}
+.pillars>div{border-top-color:rgba(184,138,68,.5)}
+.foot{background:#E6D6B8;color:var(--cocoa2)}
+.foot-g b{color:#8A6428}
+.onco{background:linear-gradient(180deg,#F6EBD6,#FBF5E8)}
+.para{margin-top:10px;font-size:.95rem;letter-spacing:.08em;color:#8A6428}
+.btn-dark{border-color:var(--gold);color:var(--cocoa)}
+.btn-dark:hover{background:var(--gold);color:#fff}
+/* marco: foto completa, centrada, sobre su propio fondo dorado esfumado */
+.ph{position:relative;margin:0;overflow:hidden;aspect-ratio:var(--r,3/4);width:100%;border-radius:6px;background:#E9D6AE;isolation:isolate}
+.ph::before{content:'';position:absolute;inset:-12%;background:var(--im) center/cover;filter:blur(22px) saturate(1.1) sepia(.35);opacity:.75;z-index:-2}
+.ph::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(217,184,120,.35),rgba(243,223,180,.25));z-index:-1}
+.ph img{position:relative;display:block;width:100%;height:100%;object-fit:contain;max-height:none;border-radius:0}
+.ph.solo{max-width:440px;margin-inline:auto}
+.tech-media .ph{max-width:420px;margin-inline:auto}
+.gal figure.ph{aspect-ratio:3/4;background:#E9D6AE}
+.gal .ph img{width:100%;height:100%}
+.access .ph{border-radius:6px}
