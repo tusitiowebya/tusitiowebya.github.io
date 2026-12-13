@@ -200,8 +200,9 @@ details p{padding-bottom:18px;color:var(--mut)}
 .hero2-in{width:min(1120px,100% - 40px);margin:0 auto;padding:34px 0 56px}
 .hero2-logo{width:76px;height:76px;border-radius:50%;margin-bottom:18px;border:1px solid var(--gold)}
 .hero2 .kicker{margin-bottom:12px}
-.hero2 h1{font-family:var(--serif);font-weight:500;font-size:clamp(2.8rem,12vw,5.4rem);line-height:.98;color:var(--cocoa)}
-.hero2 h1 span{display:block;font-style:italic;font-weight:400;font-size:.4em;line-height:1.15;margin-top:14px;color:#8A6428;max-width:22ch}
+.hero2 h1{font-family:var(--serif);font-weight:500;text-transform:uppercase;letter-spacing:.14em;font-size:clamp(2.2rem,10.5vw,4.8rem);line-height:1;color:var(--cocoa)}
+.hero2 h1 span{display:block;font-style:italic;text-transform:none;letter-spacing:.01em;font-weight:400;font-size:.4em;line-height:1.15;margin-top:14px;color:#8A6428;max-width:22ch}
+.hero2 h1 small{display:block;font-size:.28em;font-weight:500;letter-spacing:.6em;color:var(--gold);margin-top:6px}
 .hero2 .lead{color:var(--cocoa2);max-width:600px}
 .concept{font-family:var(--serif);font-style:italic;font-size:1.5rem;color:var(--cocoa);margin-top:20px;border-left:2px solid var(--gold);padding-left:14px}
 .about2{display:grid;gap:30px;align-items:start}
