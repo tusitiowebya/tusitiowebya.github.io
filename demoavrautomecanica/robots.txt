@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://avrautomecanica.tupaginaya.com.ar/sitemap.xml
