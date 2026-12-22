@@ -1,0 +1,221 @@
+{
+ "aviso": "Catálogo de MUESTRA para la demo: productos genéricos, fotos ilustrativas y precios de ejemplo. Con el slug de CobrOS en config.js se reemplaza por el catálogo real.",
+ "productos": [
+  {
+   "_id": "ej-h-remera",
+   "nombre": "Remera básica oversize blanca",
+   "categoria": "Hombre",
+   "precio": 22900,
+   "foto": "media/prod/h-remera.webp",
+   "descripcion": "Algodón peinado · Corte oversize · Cuello redondo · Talles: S · M · L · XL · XXL",
+   "destacado": 9
+  },
+  {
+   "_id": "ej-h-camisa",
+   "nombre": "Camisa de jean claro",
+   "categoria": "Hombre",
+   "precio": 54900,
+   "foto": "media/prod/h-camisa.webp",
+   "descripcion": "Denim lavado · Botones metálicos · Dos bolsillos · Talles: S · M · L · XL · XXL",
+   "destacado": 7
+  },
+  {
+   "_id": "ej-h-buzo",
+   "nombre": "Buzo canguro gris con cierre",
+   "categoria": "Hombre",
+   "precio": 69900,
+   "foto": "media/prod/h-buzo.webp",
+   "descripcion": "Friza peinada · Capucha con cordón · Dos bolsillos · Talles: S · M · L · XL · XXL",
+   "destacado": 8
+  },
+  {
+   "_id": "ej-h-jean",
+   "nombre": "Jean recto azul oscuro",
+   "categoria": "Hombre",
+   "precio": 79900,
+   "foto": "media/prod/h-jean.webp",
+   "descripcion": "Denim elastizado · Corte recto · Cinco bolsillos · Talles: 38 · 40 · 42 · 44 · 46",
+   "destacado": 9
+  },
+  {
+   "_id": "ej-h-cargo",
+   "nombre": "Bermuda cargo arena",
+   "categoria": "Hombre",
+   "precio": 42900,
+   "foto": "media/prod/h-cargo.webp",
+   "descripcion": "Gabardina · Bolsillos laterales · Cintura con botón · Talles: 38 · 40 · 42 · 44 · 46",
+   "destacado": 5
+  },
+  {
+   "_id": "ej-h-jogger",
+   "nombre": "Jogger de friza gris topo",
+   "categoria": "Hombre",
+   "precio": 46900,
+   "foto": "media/prod/h-jogger.webp",
+   "descripcion": "Friza liviana · Puño elastizado · Cordón en cintura · Talles: S · M · L · XL · XXL",
+   "destacado": 6
+  },
+  {
+   "_id": "ej-h-bomber",
+   "nombre": "Campera bomber negra",
+   "categoria": "Hombre",
+   "precio": 119900,
+   "foto": "media/prod/h-bomber.webp",
+   "descripcion": "Tela técnica · Forro interior · Cierre frontal · Talles: S · M · L · XL · XXL",
+   "destacado": 8
+  },
+  {
+   "_id": "ej-h-puffer",
+   "nombre": "Campera inflada verde militar",
+   "categoria": "Hombre",
+   "precio": 139900,
+   "foto": "media/prod/h-puffer.webp",
+   "descripcion": "Relleno liviano · Cuello alto · Dos bolsillos con cierre · Talles: S · M · L · XL · XXL",
+   "destacado": 6
+  },
+  {
+   "_id": "ej-m-crop",
+   "nombre": "Remera corta de morley crema",
+   "categoria": "Mujer",
+   "precio": 17900,
+   "foto": "media/prod/m-crop.webp",
+   "descripcion": "Morley elastizado · Ajustada al cuerpo · Cuello redondo · Talles: S · M · L · XL",
+   "destacado": 8
+  },
+  {
+   "_id": "ej-m-camisa",
+   "nombre": "Camisa blanca de poplin",
+   "categoria": "Mujer",
+   "precio": 48900,
+   "foto": "media/prod/m-camisa.webp",
+   "descripcion": "Poplin de algodón · Cuello clásico · Botones nacarados · Talles: S · M · L · XL",
+   "destacado": 7
+  },
+  {
+   "_id": "ej-m-sweater",
+   "nombre": "Sweater negro de hilo",
+   "categoria": "Mujer",
+   "precio": 58900,
+   "foto": "media/prod/m-sweater.webp",
+   "descripcion": "Hilo fino · Cuello redondo · Puños elastizados · Talles: S · M · L · XL",
+   "destacado": 6
+  },
+  {
+   "_id": "ej-m-mom",
+   "nombre": "Jean mom tiro alto celeste",
+   "categoria": "Mujer",
+   "precio": 79900,
+   "foto": "media/prod/m-mom.webp",
+   "descripcion": "Denim · Tiro alto · Pierna recta · Talles: 36 · 38 · 40 · 42 · 44",
+   "destacado": 9
+  },
+  {
+   "_id": "ej-m-pollera",
+   "nombre": "Pollera plisada camel",
+   "categoria": "Mujer",
+   "precio": 49900,
+   "foto": "media/prod/m-pollera.webp",
+   "descripcion": "Tela plisada · Largo midi · Cintura elastizada · Talles: S · M · L · XL",
+   "destacado": 7
+  },
+  {
+   "_id": "ej-m-vestido",
+   "nombre": "Vestido largo verde agua",
+   "categoria": "Mujer",
+   "precio": 84900,
+   "foto": "media/prod/m-vestido.webp",
+   "descripcion": "Crepe liviano · Largo midi · Escote en V · Talles: S · M · L · XL",
+   "destacado": 8
+  },
+  {
+   "_id": "ej-m-blazer",
+   "nombre": "Blazer oversize negro",
+   "categoria": "Mujer",
+   "precio": 109900,
+   "foto": "media/prod/m-blazer.webp",
+   "descripcion": "Sastrería · Corte oversize · Dos botones · Talles: S · M · L · XL",
+   "destacado": 8
+  },
+  {
+   "_id": "ej-m-cardigan",
+   "nombre": "Cárdigan tejido avena",
+   "categoria": "Mujer",
+   "precio": 72900,
+   "foto": "media/prod/m-cardigan.webp",
+   "descripcion": "Punto grueso · Botones al frente · Talles: S · M · L · XL",
+   "destacado": 6
+  },
+  {
+   "_id": "ej-a-cinto",
+   "nombre": "Cinturón de cuero marrón",
+   "categoria": "Accesorios",
+   "precio": 24900,
+   "foto": "media/prod/a-cinto.webp",
+   "descripcion": "Cuero vacuno · Hebilla plateada · Largo único con 5 agujeros",
+   "destacado": 5
+  },
+  {
+   "_id": "ej-a-gorra",
+   "nombre": "Gorra azul marino",
+   "categoria": "Accesorios",
+   "precio": 19900,
+   "foto": "media/prod/a-gorra.webp",
+   "descripcion": "Gabardina · Visera curva · Regulable atrás · Talle único",
+   "destacado": 5
+  },
+  {
+   "_id": "ej-a-lentes",
+   "nombre": "Lentes de sol negros",
+   "categoria": "Accesorios",
+   "precio": 29900,
+   "foto": "media/prod/a-lentes.webp",
+   "descripcion": "Marco acetato · Lentes con filtro UV · Talle único",
+   "destacado": 6
+  },
+  {
+   "_id": "ej-a-mochila",
+   "nombre": "Mochila de lona verde oliva",
+   "categoria": "Accesorios",
+   "precio": 54900,
+   "foto": "media/prod/a-mochila.webp",
+   "descripcion": "Lona resistente · Bolsillo frontal · Cierre doble · Talle único",
+   "destacado": 5
+  },
+  {
+   "_id": "ej-a-reloj",
+   "nombre": "Reloj de acero con correa de cuero",
+   "categoria": "Accesorios",
+   "precio": 69900,
+   "foto": "media/prod/a-reloj.webp",
+   "descripcion": "Caja de acero · Malla de cuero negro · Talle único",
+   "destacado": 4
+  },
+  {
+   "_id": "ej-a-bufanda",
+   "nombre": "Bufanda escocesa roja y gris",
+   "categoria": "Accesorios",
+   "precio": 27900,
+   "foto": "media/prod/a-bufanda.webp",
+   "descripcion": "Tejido abrigado · Flecos en las puntas · Largo único",
+   "destacado": 4
+  },
+  {
+   "_id": "ej-a-gorro",
+   "nombre": "Gorro de lana gris",
+   "categoria": "Accesorios",
+   "precio": 14900,
+   "foto": "media/prod/a-gorro.webp",
+   "descripcion": "Punto elastizado · Puño doblado · Talle único",
+   "destacado": 3
+  },
+  {
+   "_id": "ej-a-cartera",
+   "nombre": "Cartera bandolera de cuero suela",
+   "categoria": "Accesorios",
+   "precio": 89900,
+   "foto": "media/prod/a-cartera.webp",
+   "descripcion": "Cuero · Cierre superior · Correa regulable · Talle único",
+   "destacado": 7
+  }
+ ]
+}
