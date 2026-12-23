@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://calizaconstruye.tupaginaya.com.ar/sitemap.xml
