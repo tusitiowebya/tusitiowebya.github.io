@@ -1,0 +1,113 @@
+{
+ "aviso": "Catálogo de MUESTRA para la demo: muebles genéricos, imágenes ilustrativas y precios de ejemplo. Con el slug de CobrOS en config.js se reemplaza por el catálogo real.",
+ "productos": [
+  {
+   "_id": "ej-c-bajo",
+   "nombre": "Mueble bajo mesada 120 cm, 2 puertas",
+   "categoria": "Cocina",
+   "precio": 185000,
+   "foto": "media/prod/c-bajo.webp",
+   "descripcion": "Medidas: 120 × 85 × 58 cm · Colores: Blanco, Grafito, Roble · Estante interior regulable · Puertas con bisagras de cierre suave",
+   "destacado": 9
+  },
+  {
+   "_id": "ej-c-alacena",
+   "nombre": "Alacena colgante 90 cm, 2 puertas",
+   "categoria": "Cocina",
+   "precio": 124000,
+   "foto": "media/prod/c-alacena.webp",
+   "descripcion": "Medidas: 90 × 70 × 32 cm · Colores: Blanco, Grafito, Nogal · Apertura push · Incluye herrajes de colgar",
+   "destacado": 7
+  },
+  {
+   "_id": "ej-c-columna",
+   "nombre": "Columna despensera, 2 puertas",
+   "categoria": "Cocina",
+   "precio": 246000,
+   "foto": "media/prod/c-columna.webp",
+   "descripcion": "Medidas: 60 × 210 × 45 cm · Colores: Blanco, Roble, Grafito · Nicho superior abierto · 4 estantes regulables",
+   "destacado": 6
+  },
+  {
+   "_id": "ej-p-batiente",
+   "nombre": "Placard 2 puertas batientes",
+   "categoria": "Placares",
+   "precio": 342000,
+   "foto": "media/prod/p-batiente.webp",
+   "descripcion": "Medidas: 120 × 240 × 55 cm · Colores: Blanco, Roble, Nogal · Barral y 3 estantes · También lo hacemos a otras medidas",
+   "destacado": 10
+  },
+  {
+   "_id": "ej-p-corredizo",
+   "nombre": "Placard 3 puertas corredizas",
+   "categoria": "Placares",
+   "precio": 624000,
+   "foto": "media/prod/p-corredizo.webp",
+   "descripcion": "Medidas: 180 × 240 × 60 cm · Colores: Nogal, Roble, Grafito, Blanco · Riel de aluminio · Interior con barral, estantes y cajones",
+   "destacado": 8
+  },
+  {
+   "_id": "ej-p-vestidor",
+   "nombre": "Módulo vestidor abierto con cajones",
+   "categoria": "Placares",
+   "precio": 486000,
+   "foto": "media/prod/p-vestidor.webp",
+   "descripcion": "Medidas: 100 × 220 × 55 cm · Colores: Roble, Blanco, Nogal · Barral, estantes y 3 cajones",
+   "destacado": 5
+  },
+  {
+   "_id": "ej-d-cajonera",
+   "nombre": "Cajonera de 4 cajones",
+   "categoria": "Dormitorio",
+   "precio": 212000,
+   "foto": "media/prod/d-cajonera.webp",
+   "descripcion": "Medidas: 80 × 100 × 45 cm · Colores: Roble, Blanco, Grafito · Cajones con corredera telescópica",
+   "destacado": 7
+  },
+  {
+   "_id": "ej-d-luz",
+   "nombre": "Mesas de luz flotantes (par)",
+   "categoria": "Dormitorio",
+   "precio": 98000,
+   "foto": "media/prod/d-luz.webp",
+   "descripcion": "Medidas: 40 × 25 × 35 cm c/u · Colores: Blanco, Roble, Negro · Un cajón cada una · Se cuelgan de la pared",
+   "destacado": 6
+  },
+  {
+   "_id": "ej-l-rack",
+   "nombre": "Rack de TV flotante 160 cm",
+   "categoria": "Living y oficina",
+   "precio": 232000,
+   "foto": "media/prod/l-rack.webp",
+   "descripcion": "Medidas: 160 × 35 × 40 cm · Colores: Nogal, Negro, Blanco · 2 nichos y 2 puertas rebatibles · Pasa cables",
+   "destacado": 9
+  },
+  {
+   "_id": "ej-l-escritorio",
+   "nombre": "Escritorio con cajonera",
+   "categoria": "Living y oficina",
+   "precio": 208000,
+   "foto": "media/prod/l-escritorio.webp",
+   "descripcion": "Medidas: 140 × 75 × 60 cm · Colores: Roble, Blanco, Grafito · Cajonera de 3 cajones · Patas de caño",
+   "destacado": 6
+  },
+  {
+   "_id": "ej-l-biblioteca",
+   "nombre": "Biblioteca de 4 estantes",
+   "categoria": "Living y oficina",
+   "precio": 176000,
+   "foto": "media/prod/l-biblioteca.webp",
+   "descripcion": "Medidas: 80 × 180 × 32 cm · Colores: Negro, Blanco, Roble · Estantes regulables",
+   "destacado": 5
+  },
+  {
+   "_id": "ej-b-vanitory",
+   "nombre": "Vanitory colgante 60 cm, 2 cajones",
+   "categoria": "Baño",
+   "precio": 168000,
+   "foto": "media/prod/b-vanitory.webp",
+   "descripcion": "Medidas: 60 × 50 × 45 cm · Colores: Blanco, Grafito, Roble · Melamina hidrófuga · Bacha no incluida",
+   "destacado": 4
+  }
+ ]
+}
