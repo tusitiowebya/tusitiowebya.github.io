@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diario Punilla: noticias de Carlos Paz, Cosquín, La Falda y todo el valle</title>
+<meta name="description" content="Diario digital del Valle de Punilla, Córdoba: noticias de Carlos Paz, Cosquín, La Falda y Capilla del Monte, con política, policiales, cultura, deportes, turismo y el tiempo en vivo.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#B3070F">
+<link rel="canonical" href="https://tusitiowebya.github.io/demodiariopunilla/">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Diario Punilla: inclusivo y accesible, lo que pasa en el valle">
+<meta property="og:description" content="Noticias del Valle de Punilla, Córdoba. Política, policiales, cultura, deportes y turismo, con el tiempo de hoy en vivo. Inclusivo y accesible.">
+<meta property="og:url" content="https://tusitiowebya.github.io/demodiariopunilla/">
+<meta property="og:image" content="https://tusitiowebya.github.io/demodiariopunilla/images/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="Diario Punilla">
+<meta property="og:locale" content="es_AR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Diario Punilla: inclusivo y accesible, lo que pasa en el valle">
+<meta name="twitter:description" content="Noticias del Valle de Punilla, Córdoba. Política, policiales, cultura, deportes y turismo, con el tiempo de hoy en vivo. Inclusivo y accesible.">
+<meta name="twitter:image" content="https://tusitiowebya.github.io/demodiariopunilla/images/og-image.jpg">
+
+<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="images/favicon-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="images/favicon-180.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Zilla+Slab:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "NewsMediaOrganization",
+      "@id": "https://tusitiowebya.github.io/demodiariopunilla/#diario",
+      "name": "Diario Punilla",
+      "url": "https://tusitiowebya.github.io/demodiariopunilla/",
+      "logo": { "@type": "ImageObject", "url": "https://tusitiowebya.github.io/demodiariopunilla/images/favicon-512.png", "width": 512, "height": 512 },
+      "description": "Diario digital del Valle de Punilla, Córdoba: Punilla, política, policiales, cultura, deportes y turismo. Inclusivo y accesible.",
+      "areaServed": [{ "@type": "Place", "name": "Valle de Punilla, Córdoba" }, { "@type": "City", "name": "Villa Carlos Paz" }, { "@type": "City", "name": "Cosquín" }, { "@type": "City", "name": "La Falda" }, { "@type": "City", "name": "Capilla del Monte" }],
+      "contactPoint": { "@type": "ContactPoint", "contactType": "redacción", "telephone": "+54 9 3548 57-8033", "availableLanguage": "es" },
+      "inLanguage": "es-AR"
+    },
+    {
+      "@type": "WebSite",
+      "name": "Diario Punilla",
+      "url": "https://tusitiowebya.github.io/demodiariopunilla/",
+      "inLanguage": "es-AR",
+      "publisher": { "@id": "https://tusitiowebya.github.io/demodiariopunilla/#diario" },
+      "potentialAction": { "@type": "SearchAction", "target": "https://tusitiowebya.github.io/demodiariopunilla/nota/?q={q}", "query-input": "required name=q" }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<div class="readbar" id="readbar"></div>
+
+<!-- ══════════ TOPBAR ══════════ -->
+<div class="topbar">
+  <div class="wrap topbar__in">
+    <span class="topbar__fecha" id="fecha">—</span>
+    <span class="topbar__chip topbar__chip--clock"><b id="relojTop">--:--:--</b></span>
+    <a href="#hoy" class="topbar__chip"><span class="topbar__muted" data-clima="lugar">Cosquín</span><b data-clima="temp">--°</b></a>
+    <span class="topbar__chip topbar__a11y" role="group" aria-label="Accesibilidad">
+      <span class="topbar__muted">Leer mejor</span>
+      <button type="button" id="aMenos" aria-label="Achicar la letra">A<small>−</small></button>
+      <button type="button" id="aMas" aria-label="Agrandar la letra">A<small>+</small></button>
+      <button type="button" id="aContraste" aria-pressed="false" aria-label="Alto contraste">Contraste</button>
+      <button type="button" id="aVoz" aria-pressed="false" aria-label="Escuchar esta página en voz alta">Escuchar</button>
+    </span>
+    <span class="topbar__chip topbar__chip--dolar"><span class="topbar__muted">Dólar</span><b id="dolarOficial">—</b><span class="topbar__sep">/</span><span class="topbar__muted">Blue</span><b id="dolarBlue">—</b></span>
+  </div>
+</div>
+
+<!-- ══════════ MASTHEAD ══════════ -->
+<header class="masthead">
+  <div class="wrap masthead__in">
+    <button class="masthead__btn masthead__btn--theme" id="themeBtn" aria-label="Cambiar modo claro / oscuro">
+      <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
+    </button>
+
+    <a href="./" class="brand" aria-label="Diario Punilla, portada">
+      <img class="brand__logo" src="images/logo-dp.png" alt="Diario Punilla, inclusivo y accesible" width="204" height="108">
+    </a>
+
+    <a class="masthead__btn masthead__btn--info" href="https://wa.me/5493548578033?text=Hola%21%20Les%20mando%20info%20para%20el%20diario%3A" data-wa="Hola! Les mando info para el diario:" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4.2-.4.7-1.4a.5.5 0 000-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.7 11.8 11.8 0 004.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 001.8-1.2 2.2 2.2 0 00.1-1.3c0-.1-.2-.2-.5-.3z"/></svg><span>Mandá tu info</span></a>
+  </div>
+  <p class="masthead__tag">Inclusivo y accesible · Noticias de Punilla: Carlos Paz, Cosquín, La Falda, Capilla del Monte y todo el valle</p>
+</header>
+
+<!-- ══════════ NAV ══════════ -->
+<nav class="nav" id="nav">
+  <div class="wrap nav__in">
+    <button class="nav__burger" id="navBurger" aria-label="Abrir menú" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav__list" id="navList">
+      <li><a href="#inicio" class="active">Inicio</a></li>
+      <li><a href="#punilla">Punilla</a></li>
+      <li><a href="#politica">Política</a></li>
+      <li><a href="#policiales">Policiales</a></li>
+      <li><a href="#cultura">Cultura</a></li>
+      <li><a href="#deportes">Deportes</a></li>
+      <li><a href="#turismo">Turismo</a></li>
+    </ul>
+    <button class="nav__search" id="navSearch" aria-label="Buscar en el diario">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    </button>
+  </div>
+</nav>
+
+<!-- ══════════ TICKER ══════════ -->
+<div class="ticker">
+  <div class="ticker__label"><span class="live-dot"></span> Último momento</div>
+  <div class="ticker__track"><div class="ticker__content" id="tickerContent"></div></div>
+</div>
+
+<main id="inicio">
+<div class="wrap">
+
+  <!-- ══════════ PORTADA ══════════ -->
+  <section class="portada">
+    <article class="lead">
+      <a href="#punilla" class="lead__media">
+        <img src="images/lago.jpg" alt="Lago San Roque con embarcaciones y casas sobre la costa de Villa Carlos Paz" width="1400" height="788">
+        <span class="lead__badge">Valle de Punilla</span>
+      </a>
+      <h1 class="lead__title"><a href="#punilla">Verano en Punilla: el lago, los ríos y las sierras ya se preparan para recibir a los visitantes</a></h1>
+      <p class="lead__excerpt">De Carlos Paz a Capilla del Monte, las localidades del valle ajustan servicios, controles y propuestas para la temporada. Qué mirar antes de salir de viaje.</p>
+      <div class="byline">
+        <span class="byline__author">Redacción Diario Punilla</span>
+        <span class="byline__dot">·</span>
+        <span>Hace 35 minutos</span>
+        <span class="byline__dot">·</span>
+        <span>3 min de lectura</span>
+      </div>
+    </article>
+
+    <div class="portada__side">
+      <article class="sub">
+        <a href="#cultura" class="sub__media"><img src="images/festival.jpg" alt="Escenario del Festival Nacional de Folklore de Cosquín con bailarines" loading="lazy"></a>
+        <div>
+          <span class="kicker kicker--cultura">Cosquín</span>
+          <h3><a href="#cultura">Folklore en Cosquín: la ciudad empieza a vivir el clima previo al festival de enero</a></h3>
+          <span class="sub__time">Hace 1 hora</span>
+        </div>
+      </article>
+      <article class="sub">
+        <a href="#turismo" class="sub__media"><img src="images/mogotes.jpg" alt="Los Mogotes, formación de rocas en Capilla del Monte" loading="lazy"></a>
+        <div>
+          <span class="kicker kicker--turismo">Capilla del Monte</span>
+          <h3><a href="#turismo">Los Mogotes y el Uritorco, dos clásicos de Capilla del Monte para recorrer con calma</a></h3>
+          <span class="sub__time">Hace 2 horas</span>
+        </div>
+      </article>
+
+      <div class="minuto">
+        <h4 class="minuto__head"><span class="live-dot"></span> Minuto a minuto</h4>
+        <ol class="minuto__list" id="minutoList"></ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ PUNILLA HOY ══════════ -->
+  <section class="mar" id="hoy" aria-labelledby="hoyTit">
+    <div class="mar__marea">
+      <header class="mar__head">
+        <h2 id="hoyTit" data-hoy="titulo">El tiempo hoy en Punilla</h2>
+        <p class="mar__estado"><b data-hoy="estado">Cargando…</b> <span data-hoy="sens"></span></p>
+      </header>
+      <div class="hoy__tabs" id="hoyTabs" role="tablist" aria-label="Localidad"></div>
+      <div class="mar__curva">
+        <svg id="hoyCurva" viewBox="0 0 600 150" preserveAspectRatio="none" role="img" aria-label="Curva de la temperatura de hoy, de 0 a 24 horas, con las horas de sol marcadas"></svg>
+        <div class="mar__horas" aria-hidden="true"><span>0 h</span><span>6 h</span><span>12 h</span><span>18 h</span><span>24 h</span></div>
+      </div>
+      <ul class="mar__picos" id="hoyPicos"></ul>
+    </div>
+    <dl class="mar__datos">
+      <div><dt>Ahora</dt><dd data-hoy="temp">—</dd><span data-hoy="estado2">temperatura</span></div>
+      <div><dt>Viento</dt><dd data-hoy="viento">—</dd><span data-hoy="rumbo"></span></div>
+      <div><dt>Humedad</dt><dd data-hoy="hum">—</dd><span>del aire</span></div>
+      <div><dt>Sol</dt><dd data-hoy="sol" class="mar__sol">—</dd><span>sale y se pone</span></div>
+    </dl>
+    <p class="mar__nota">Datos en vivo de Open-Meteo para cada localidad. Son orientativos: ante alertas, seguí lo que informa el Servicio Meteorológico Nacional y Defensa Civil.</p>
+  </section>
+
+  <!-- AD -->
+  <div class="adslot adslot--wide" id="adTop" data-slot="cabecera">
+    <span class="adslot__label">Espacio publicitario</span>
+    <span class="adslot__size">Banner de portada</span>
+  </div>
+
+  <div class="layout">
+  <div class="layout__main">
+
+    <!-- ══════════ LOCALES ══════════ -->
+    <section class="block" id="punilla">
+      <header class="block__head"><h2>Punilla</h2><a href="#" class="block__more">Ver todas</a></header>
+      <article class="wide">
+        <a href="#" class="wide__media"><img src="images/lago2.jpg" alt="Lago San Roque con la sierra al fondo" loading="lazy"></a>
+        <div class="wide__body">
+          <span class="kicker kicker--punilla">Carlos Paz</span>
+          <h3><a href="#">Lago San Roque: qué tener en cuenta para disfrutar la costa con chicos y mascotas</a></h3>
+          <p>Sectores habilitados, horarios de los paseos en lancha y recomendaciones básicas de seguridad para la temporada.</p>
+          <span class="card__time">Hace 3 horas</span>
+        </div>
+      </article>
+      <div class="grid grid--3">
+        <article class="card">
+          <a href="#" class="card__media"><img src="images/plaza.jpg" alt="Plaza peatonal de Cosquín con las sierras de fondo" loading="lazy"></a>
+          <span class="kicker kicker--punilla">Cosquín</span>
+          <h3><a href="#">Vecinos piden más iluminación y bancos en los paseos peatonales del centro</a></h3>
+          <span class="card__time">Hace 4 horas</span>
+        </article>
+        <article class="card">
+          <a href="#" class="card__media"><img src="images/tren.jpg" alt="Formación del Tren de las Sierras en la estación de Cosquín" loading="lazy"></a>
+          <span class="kicker kicker--punilla">Tren de las Sierras</span>
+          <h3><a href="#">Tren de las Sierras: horarios y paradas para moverse por el valle</a></h3>
+          <span class="card__time">Hace 5 horas</span>
+        </article>
+        <article class="card">
+          <a href="#" class="card__media"><img src="images/lacumbre.jpg" alt="Vista de La Cumbre desde el Cristo Redentor" loading="lazy"></a>
+          <span class="kicker kicker--punilla">La Cumbre</span>
+          <h3><a href="#">La Cumbre se prepara para el verano con eventos y paseos al aire libre</a></h3>
+          <span class="card__time">Ayer</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- ══════════ POLÍTICA + POLICIALES ══════════ -->
+    <div class="duo">
+      <section class="block block--compact" id="politica">
+        <header class="block__head block__head--sm"><h2>Política</h2><a href="#" class="block__more">Ver todas</a></header>
+        <article class="feat feat--politica">
+          <a href="#" class="feat__media"><img src="images/valle.jpg" alt="Edificio municipal en Valle Hermoso" loading="lazy"></a>
+          <h3><a href="#">Concejos deliberantes del valle cierran el año con presupuestos y ordenanzas pendientes</a></h3>
+          <span class="card__time">Hace 2 horas</span>
+        </article>
+        <ul class="list">
+          <li><a href="#">Comunidad Regional Punilla: los temas de la agenda de fin de año</a><span>Hace 4 h</span></li>
+          <li><a href="#">Legislatura de Córdoba: los proyectos que interesan a las localidades del valle</a><span>Hace 7 h</span></li>
+          <li><a href="#">Audiencia pública por el ordenamiento de las costas del lago</a><span>Ayer</span></li>
+          <li><a href="#">Cómo presentar un proyecto barrial ante el municipio</a><span>Hace 2 días</span></li>
+        </ul>
+      </section>
+
+      <section class="block block--compact" id="policiales">
+        <header class="block__head block__head--sm"><h2>Policiales</h2><a href="#" class="block__more">Ver todas</a></header>
+        <article class="feat feat--policiales">
+          <a href="#" class="feat__media"><img src="images/ruta.jpg" alt="Ruta E55 bordeando el lago San Roque" loading="lazy"></a>
+          <h3><a href="#">Controles de alcoholemia en las rutas de acceso al valle durante el fin de semana largo</a></h3>
+          <span class="card__time">Hace 1 hora</span>
+        </article>
+        <ul class="list">
+          <li><a href="#">Piden no dejar objetos a la vista en los autos estacionados frente a los balnearios</a><span>Hace 3 h</span></li>
+          <li><a href="#">Buscan a los dueños de una bicicleta encontrada en la costanera</a><span>Hace 6 h</span></li>
+          <li><a href="#">Qué hacer ante un principio de incendio en el monte: números de emergencia</a><span>Ayer</span></li>
+          <li><a href="#">Recomendaciones para evitar estafas en alquileres de temporada</a><span>Hace 2 días</span></li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- AD -->
+    <div class="adslot adslot--wide" id="adMid" data-slot="entre-notas">
+      <span class="adslot__label">Espacio publicitario</span>
+      <span class="adslot__size">Banner entre secciones</span>
+    </div>
+
+    <!-- ══════════ SOCIALES ══════════ -->
+    <section class="block" id="cultura">
+      <header class="block__head">
+        <h2>Cultura</h2>
+        <div class="rail__nav">
+          <button class="rail__btn" id="railPrev" aria-label="Anterior">‹</button>
+          <button class="rail__btn" id="railNext" aria-label="Siguiente">›</button>
+        </div>
+      </header>
+      <div class="rail" id="rail">
+        <article class="rail__card">
+          <a href="#" class="rail__media"><img src="images/capilla.jpg" alt="Capilla de San Roque en La Cumbre" loading="lazy"></a>
+          <span class="kicker kicker--cultura">La Cumbre</span>
+          <h3><a href="#">Patrimonio de Punilla: capillas y casonas que cuentan la historia del valle</a></h3>
+          <span class="card__time">Hace 2 horas</span>
+        </article>
+        <article class="rail__card">
+          <a href="#" class="rail__media"><img src="images/estacion.jpg" alt="Estación de Cosquín del Tren de las Sierras" loading="lazy"></a>
+          <span class="kicker kicker--cultura">Estaciones</span>
+          <h3><a href="#">Las viejas estaciones del tren, un recorrido por la memoria de cada pueblo</a></h3>
+          <span class="card__time">Hace 5 horas</span>
+        </article>
+        <article class="rail__card">
+          <a href="#" class="rail__media"><img src="images/viaducto.jpg" alt="Tren de las Sierras cruzando un viaducto sobre el río" loading="lazy"></a>
+          <span class="kicker kicker--cultura">Paisaje</span>
+          <h3><a href="#">Fotos de los lectores: el valle visto desde el tren y desde el río</a></h3>
+          <span class="card__time">Ayer</span>
+        </article>
+        <article class="rail__card">
+          <a href="#" class="rail__media"><img src="images/jardin.jpg" alt="Jardín botánico en Huerta Grande" loading="lazy"></a>
+          <span class="kicker kicker--cultura">Naturaleza</span>
+          <h3><a href="#">Jardines y paseos verdes de Punilla para una tarde tranquila</a></h3>
+          <span class="card__time">Hace 2 días</span>
+        </article>
+        <article class="rail__card">
+          <a href="#" class="rail__media"><img src="images/vallecartel.jpg" alt="Cartel de la estación de Valle Hermoso" loading="lazy"></a>
+          <span class="kicker kicker--cultura">Valle Hermoso</span>
+          <h3><a href="#">Agenda cultural de fin de año: muestras, ferias y peñas en el valle</a></h3>
+          <span class="card__time">Hace 3 días</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- ══════════ DEPORTES ══════════ -->
+    <section class="block" id="deportes">
+      <header class="block__head"><h2>Deportes</h2><a href="#" class="block__more">Ver todas</a></header>
+      <div class="grid grid--3">
+        <article class="card card--big">
+          <a href="#" class="card__media"><img src="images/sierras.jpg" alt="Cancha de fútbol al pie de las sierras de Cosquín" loading="lazy"></a>
+          <span class="kicker kicker--deportes">Fútbol</span>
+          <h3><a href="#">Liga regional: los equipos de Punilla definen su lugar en el cierre del torneo</a></h3>
+          <p>Resultados, próximos partidos y la tabla de la zona, actualizados durante el fin de semana.</p>
+          <span class="card__time">Hace 2 horas</span>
+        </article>
+        <article class="card">
+          <a href="#" class="card__media"><img src="images/golf.jpg" alt="Cancha de golf en La Cumbre" loading="lazy"></a>
+          <span class="kicker kicker--deportes">Golf</span>
+          <h3><a href="#">Golf en La Cumbre: torneos abiertos de verano y escuelita para chicos</a></h3>
+          <span class="card__time">Hace 6 horas</span>
+        </article>
+        <article class="card">
+          <a href="#" class="card__media"><img src="images/rio.jpg" alt="Río Cosquín con aguas bajas" loading="lazy"></a>
+          <span class="kicker kicker--deportes">Aire libre</span>
+          <h3><a href="#">Running y ciclismo en el valle: circuitos y fechas de las próximas carreras</a></h3>
+          <span class="card__time">Ayer</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- ══════════ REGIONALES ══════════ -->
+    <section class="block" id="turismo">
+      <header class="block__head"><h2>Turismo</h2><a href="#" class="block__more">Ver todas</a></header>
+      <article class="wide wide--reverse">
+        <a href="#" class="wide__media"><img src="images/uritorco.jpg" alt="Cartel del Mirador del Caminante en el cerro Uritorco" loading="lazy"></a>
+        <div class="wide__body">
+          <span class="kicker kicker--turismo">Cerro Uritorco</span>
+          <h3><a href="#">Cerro Uritorco: cómo organizar la caminata, qué llevar y cuánto tiempo calcular</a></h3>
+          <p>Los puntos de descanso, las distancias y las recomendaciones para subir con seguridad en verano.</p>
+          <span class="card__time">Hace 3 horas</span>
+        </div>
+      </article>
+      <ul class="list list--2col">
+          <li><a href="#">Qué hacer en Punilla un día de lluvia: museos, ferias y paseos cubiertos</a><span>Hace 5 h</span></li>
+          <li><a href="#">Villa Carlos Paz, Cosquín y La Falda: tres escapadas de un día</a><span>Hace 8 h</span></li>
+          <li><a href="#">Valle Hermoso y Huerta Grande: lugares para conocer lejos del centro</a><span>Ayer</span></li>
+          <li><a href="#">Alojamientos de Punilla: cómo reservar sin sorpresas</a><span>Hace 2 días</span></li>
+      </ul>
+    </section>
+
+  </div><!-- /layout__main -->
+
+  <aside class="layout__side">
+    <div class="widget">
+      <h4 class="widget__title">Lo más leído</h4>
+      <ol class="ranking">
+        <li><span class="ranking__n">1</span><a href="#punilla">Verano en Punilla: el lago, los ríos y las sierras ya se preparan</a></li>
+        <li><span class="ranking__n">2</span><a href="#policiales">Controles de alcoholemia en las rutas de acceso al valle</a></li>
+        <li><span class="ranking__n">3</span><a href="#cultura">Patrimonio de Punilla: capillas y casonas que cuentan la historia</a></li>
+        <li><span class="ranking__n">4</span><a href="#politica">Concejos deliberantes del valle cierran el año</a></li>
+        <li><span class="ranking__n">5</span><a href="#turismo">Cerro Uritorco: cómo organizar la caminata</a></li>
+      </ol>
+    </div>
+
+    <div class="adslot adslot--side" id="adSide" data-slot="lateral">
+      <span class="adslot__label">Espacio publicitario</span>
+      <span class="adslot__size">300 × 300</span>
+    </div>
+
+    <!-- CANAL DEL LECTOR -->
+    <form class="widget widget--info" id="info" data-wa-form>
+      <h4 class="widget__title">Mandanos tu info</h4>
+      <p>¿Pasó algo en tu barrio? ¿Tenés una foto, un corte de calle o una actividad para difundir? Escribilo acá y se abre WhatsApp con el mensaje listo para la redacción.</p>
+      <label>Qué pasó<textarea name="que" rows="3" maxlength="400" required placeholder="Ej: se cortó la luz en la calle..."></textarea></label>
+      <label>Dónde<input name="donde" maxlength="80" placeholder="Barrio, calle o lugar"></label>
+      <label>Tu nombre <small>(opcional)</small><input name="nombre" maxlength="60" autocomplete="name"></label>
+      <button type="submit"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4.2-.4.7-1.4a.5.5 0 000-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.7 11.8 11.8 0 004.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 001.8-1.2 2.2 2.2 0 00.1-1.3c0-.1-.2-.2-.5-.3z"/></svg>Enviar por WhatsApp</button>
+      <span class="widget__src">Las fotos y los audios los mandás después, en el mismo chat.</span>
+    </form>
+  </aside>
+  </div><!-- /layout -->
+</div><!-- /wrap -->
+</main>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer class="footer">
+  <div class="wrap footer__in">
+    <div class="footer__col footer__brand">
+      <span class="brand brand--footer">
+        <img class="brand__logo" src="images/logo-dp.png" alt="Diario Punilla, inclusivo y accesible" width="153" height="81" loading="lazy">
+      </span>
+      <p>El diario digital de Punilla, Córdoba. Inclusivo y accesible: política, policiales, cultura, deportes y turismo del valle.</p>
+    </div>
+    <div class="footer__col">
+      <h5>Secciones</h5>
+      <a href="#punilla">Punilla</a>
+      <a href="#politica">Política</a>
+      <a href="#policiales">Policiales</a>
+      <a href="#cultura">Cultura</a>
+      <a href="#deportes">Deportes</a>
+      <a href="#turismo">Turismo</a>
+    </div>
+    <div class="footer__col">
+      <h5>El diario</h5>
+      <a href="#hoy">El tiempo en Punilla</a>
+      <a href="https://wa.me/5493548578033?text=Hola%21%20Quiero%20publicitar%20en%20Diario%20Punilla" data-wa="Hola! Quiero publicitar en Diario Punilla" target="_blank" rel="noopener">Publicidad</a>
+      <a href="contacto/">Contacto</a>
+      <a href="quienes-somos/">Quiénes somos</a>
+      <a href="privacidad/">Privacidad</a>
+    </div>
+  </div>
+  <div class="wrap footer__bottom">
+    <span>© <span id="anio"></span> Diario Punilla · Valle de Punilla, Córdoba, Argentina.</span>
+    <a href="https://tupaginaya.com.ar" target="_blank" rel="noopener">Diseñado por TuPaginaYa</a>
+  </div>
+  <div class="wrap footer__demo">Sitio de muestra: las notas son ejemplos y se reemplazan desde el panel de cargas. El tiempo, el dólar y el reloj son datos reales. Fotos de Wikimedia Commons (CC BY-SA y CC0): Juandrovandi, LuigiStudio, Jofrigerio, Diaz de vivar gustavo, Arianza1, Roberto Fiadone, Alpertron, Gedankenstuecke, Mikh Luna, Jmmuguerza, CyberPen, Mario Bejarano y Ezarate.</div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
