@@ -263,5 +263,30 @@
 <a class="wa-fab" href="https://wa.me/5493873436756?text=Hola%20Gabriela%21%20Vi%20tu%20web%20y%20quiero%20consultarte%20por%20mis%20redes." data-wa="Hola Gabriela! Vi tu web y quiero consultarte por mis redes." aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15l-1.4 5 5.1-1.3A10 10 0 1 0 12 2Zm5.8 14.1c-.2.7-1.4 1.3-2 1.4-.5.1-1.1.1-1.8-.1a16 16 0 0 1-5.3-3.3c-1.4-1.5-2.2-3-2.4-3.5-.2-.5 0-1.2.4-1.7.4-.4.8-.5 1-.5h.7c.2 0 .5 0 .7.6l.9 2c.1.2.1.4 0 .6l-.4.6-.4.4c-.2.2-.3.4-.1.7.5.9 1.4 1.8 2.5 2.4.4.2.6.2.8 0l.7-.8c.2-.3.4-.3.7-.2l1.9.9c.3.1.5.2.5.4 0 .2 0 .8-.2 1.5Z"/></svg></a>
 
 <script src="script.js"></script>
+<!-- TUPAGINAYA_PAYMENT_HOLD_START -->
+<style>
+.tpy-hold-ov{position:fixed;inset:0;z-index:2147483647;background:rgba(12,16,30,.975);display:flex;align-items:center;justify-content:center;padding:24px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
+.tpy-hold-card{max-width:480px;width:100%;background:#fff;border-radius:18px;padding:42px 34px;text-align:center;box-shadow:0 30px 90px -20px rgba(0,0,0,.7);animation:tpyIn .4s ease}
+@keyframes tpyIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.tpy-hold-badge{display:inline-flex;align-items:center;gap:8px;background:#FEF2F2;color:#B91C1C;font-weight:700;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;padding:8px 16px;border-radius:999px;margin-bottom:22px}
+.tpy-hold-badge i{width:8px;height:8px;border-radius:50%;background:#DC2626;display:inline-block;animation:tpyB 1.2s steps(1) infinite}
+@keyframes tpyB{50%{opacity:.25}}
+.tpy-hold-card h1{font-size:25px;color:#0C101E;margin:0 0 12px;line-height:1.25;font-weight:800}
+.tpy-hold-card p{font-size:15px;color:#4B5366;line-height:1.6;margin:0 0 26px}
+.tpy-hold-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:#25D366;color:#fff;font-weight:700;font-size:15px;text-decoration:none;padding:15px 28px;border-radius:12px}
+.tpy-hold-btn svg{width:20px;height:20px;fill:#fff}
+.tpy-hold-foot{margin-top:22px;font-size:12px;color:#9AA1B2;letter-spacing:.02em}
+</style>
+<div class="tpy-hold-ov" id="tpyHold" role="dialog" aria-modal="true" aria-label="Demo vencida">
+  <div class="tpy-hold-card">
+    <span class="tpy-hold-badge"><i></i>Demo vencida</span>
+    <h1>Esta demo ya no está disponible</h1>
+    <p>Las demos quedan online por tiempo limitado. Si te interesa esta web, escribinos por WhatsApp y la volvemos a activar.</p>
+    <a class="tpy-hold-btn" href="https://wa.me/5491157204355?text=Hola%2C%20quiero%20reactivar%20mi%20demo" target="_blank" rel="noopener"><svg viewBox="0 0 32 32"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.4.7 4.6 1.9 6.5L4 29l7.7-2A12 12 0 1016 3zm0 21.8c-1.8 0-3.5-.5-5-1.3l-.4-.2-4.4 1.1 1.2-4.3-.2-.4A9.8 9.8 0 1126 15a9.9 9.9 0 01-10 9.8z"/></svg>Regularizar por WhatsApp</a>
+    <div class="tpy-hold-foot">TuPaginaYa · Gestión de sitios web</div>
+  </div>
+</div>
+<script>(function(){function lock(){try{document.documentElement.style.overflow='hidden';if(document.body)document.body.style.overflow='hidden';}catch(e){}}lock();var ov=document.getElementById('tpyHold');try{new MutationObserver(function(){if(!document.getElementById('tpyHold')&&ov&&document.body){document.body.appendChild(ov);}lock();}).observe(document.documentElement,{childList:true,subtree:true});}catch(e){}})();</script>
+<!-- TUPAGINAYA_PAYMENT_HOLD_END -->
 </body>
 </html>
