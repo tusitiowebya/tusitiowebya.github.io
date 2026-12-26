@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://carolinamonastra.tupaginaya.com.ar/sitemap.xml
