@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://estudiohuaca.tupaginaya.com.ar/sitemap.xml
