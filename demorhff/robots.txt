@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://rhff.tupaginaya.com.ar/sitemap.xml
