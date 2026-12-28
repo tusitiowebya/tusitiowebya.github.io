@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://arielingles.tupaginaya.com.ar/sitemap.xml
