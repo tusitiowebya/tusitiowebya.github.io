@@ -1,0 +1,285 @@
+{
+ "aviso": "Catálogo de muestra. Imágenes ilustrativas. Precio 0 = a consultar. Con el slug de CobrOS en config.js se reemplaza por el catálogo real.",
+ "productos": [
+  {
+   "_id": "rayado",
+   "nombre": "Repuesto de hojas rayadas",
+   "categoria": "Hojas y cuadernos",
+   "precio": 0,
+   "foto": "img/p-rayado.webp",
+   "descripcion": "Para carpeta, con agujeros · Hojas rayadas con margen",
+   "alias": "repuesto|repuesto rayado|hoja rayada|repuesto hoja|hoja carpeta",
+   "destacado": 100
+  },
+  {
+   "_id": "cuadriculado",
+   "nombre": "Repuesto de hojas cuadriculadas",
+   "categoria": "Hojas y cuadernos",
+   "precio": 0,
+   "foto": "img/p-cuadriculado.webp",
+   "descripcion": "Para carpeta, con agujeros · Hojas cuadriculadas",
+   "alias": "cuadriculado|cuadriculada|repuesto cuadriculado|hoja cuadriculada",
+   "destacado": 90
+  },
+  {
+   "_id": "folios",
+   "nombre": "Folios transparentes",
+   "categoria": "Hojas y cuadernos",
+   "precio": 0,
+   "foto": "img/p-folios.webp",
+   "descripcion": "Tamaño: A4, Oficio · Con tira perforada para carpeta",
+   "alias": "folio|folio a4|folio oficio",
+   "destacado": 97
+  },
+  {
+   "_id": "cuaderno",
+   "nombre": "Cuaderno de tapa dura",
+   "categoria": "Hojas y cuadernos",
+   "precio": 0,
+   "foto": "img/p-cuaderno.webp",
+   "descripcion": "Color: Surtido, Rojo, Azul, Verde · Aclaranos rayado o cuadriculado en la nota",
+   "alias": "cuaderno|cuaderno tapa dura",
+   "destacado": 70
+  },
+  {
+   "_id": "resma",
+   "nombre": "Resma de papel A4",
+   "categoria": "Hojas y cuadernos",
+   "precio": 0,
+   "foto": "img/p-resma.webp",
+   "descripcion": "Para impresora y fotocopiadora",
+   "alias": "resma|resma a4|papel a4|hoja a4",
+   "destacado": 72
+  },
+  {
+   "_id": "carpeta",
+   "nombre": "Carpeta con anillos",
+   "categoria": "Hojas y cuadernos",
+   "precio": 0,
+   "foto": "img/p-carpeta.webp",
+   "descripcion": "Color: Surtido, Rojo, Azul · Para hojas con agujeros",
+   "alias": "carpeta|carpeta anillo|bibliorato",
+   "destacado": 60
+  },
+  {
+   "_id": "boligrafos",
+   "nombre": "Bolígrafos",
+   "categoria": "Escritura",
+   "precio": 0,
+   "foto": "img/p-boligrafos.webp",
+   "descripcion": "Color: Surtido, Azul, Negro, Rojo · Trazo para todos los días",
+   "alias": "boligrafo|birome|lapicera|lapicera azul",
+   "destacado": 98
+  },
+  {
+   "_id": "lapicescolor",
+   "nombre": "Lápices de colores",
+   "categoria": "Escritura",
+   "precio": 0,
+   "foto": "img/p-lapicescolor.webp",
+   "descripcion": "En caja · Aclaranos cortos o largos en la nota",
+   "alias": "lapiz color|lapiz de color|pinturita|caja lapiz color",
+   "destacado": 99
+  },
+  {
+   "_id": "corrector",
+   "nombre": "Lápiz corrector",
+   "categoria": "Escritura",
+   "precio": 0,
+   "foto": "img/p-corrector.webp",
+   "descripcion": "Punta de metal, para corregir finito",
+   "alias": "corrector|lapiz corrector|liquid",
+   "destacado": 94
+  },
+  {
+   "_id": "lapiznegro",
+   "nombre": "Lápiz negro con goma",
+   "categoria": "Escritura",
+   "precio": 0,
+   "foto": "img/p-lapiznegro.webp",
+   "descripcion": "Ya viene con goma en la punta",
+   "alias": "lapiz|lapiz negro|lapiz grafito",
+   "destacado": 75
+  },
+  {
+   "_id": "marcadores",
+   "nombre": "Marcadores de colores",
+   "categoria": "Escritura",
+   "precio": 0,
+   "foto": "img/p-marcadores.webp",
+   "descripcion": "En sobre · Aclaranos punta fina o gruesa en la nota",
+   "alias": "marcador|fibra|fibra color|marcador color",
+   "destacado": 74
+  },
+  {
+   "_id": "resaltadores",
+   "nombre": "Resaltadores",
+   "categoria": "Escritura",
+   "precio": 0,
+   "foto": "img/p-resaltadores.webp",
+   "descripcion": "Color: Surtido, Amarillo, Verde, Rosa, Naranja",
+   "alias": "resaltador",
+   "destacado": 73
+  },
+  {
+   "_id": "cartulina",
+   "nombre": "Cartulina",
+   "categoria": "Papeles de color",
+   "precio": 0,
+   "foto": "img/p-cartulina.webp",
+   "descripcion": "Color: Surtido, Rojo, Naranja, Amarillo, Verde, Verde claro, Celeste, Azul, Violeta, Rosa, Marrón, Negro, Blanco · Lámina lisa",
+   "alias": "cartulina",
+   "destacado": 96
+  },
+  {
+   "_id": "afiche",
+   "nombre": "Papel afiche",
+   "categoria": "Papeles de color",
+   "precio": 0,
+   "foto": "img/p-afiche.webp",
+   "descripcion": "Color: Surtido, Rojo, Naranja, Amarillo, Verde, Verde claro, Celeste, Azul, Violeta, Rosa, Marrón, Negro, Blanco · Lámina grande para carteles y murales",
+   "alias": "afiche|papel afiche|fiche",
+   "destacado": 95
+  },
+  {
+   "_id": "crepe",
+   "nombre": "Papel crepé",
+   "categoria": "Papeles de color",
+   "precio": 0,
+   "foto": "img/p-crepe.webp",
+   "descripcion": "Color: Surtido, Rojo, Naranja, Amarillo, Verde, Verde claro, Celeste, Azul, Violeta, Rosa, Marrón, Negro, Blanco · Se estira para flores, disfraces y guirnaldas",
+   "alias": "crepe|papel crepe",
+   "destacado": 93
+  },
+  {
+   "_id": "glace",
+   "nombre": "Papel glasé",
+   "categoria": "Papeles de color",
+   "precio": 0,
+   "foto": "img/p-glace.webp",
+   "descripcion": "Tipo: Surtido, Metalizado, Lustre · Cuadraditos para recortar y pegar",
+   "alias": "glace|glase|papel glace|papel glase|glasse",
+   "destacado": 55
+  },
+  {
+   "_id": "gomaeva",
+   "nombre": "Goma eva",
+   "categoria": "Papeles de color",
+   "precio": 0,
+   "foto": "img/p-gomaeva.webp",
+   "descripcion": "Color: Surtido, Rojo, Naranja, Amarillo, Verde, Verde claro, Celeste, Azul, Violeta, Rosa, Marrón, Negro, Blanco · Plancha blanda para manualidades",
+   "alias": "goma eva|gomaeva|eva",
+   "destacado": 65
+  },
+  {
+   "_id": "adhesivo",
+   "nombre": "Adhesivo líquido escolar",
+   "categoria": "Pegar y cortar",
+   "precio": 0,
+   "foto": "img/p-adhesivo.webp",
+   "descripcion": "Tipo voligoma, con pico · Transparente",
+   "alias": "boligoma|voligoma|adhesivo|pegamento|plasticola|cola",
+   "destacado": 92
+  },
+  {
+   "_id": "barra",
+   "nombre": "Adhesivo en barra",
+   "categoria": "Pegar y cortar",
+   "precio": 0,
+   "foto": "img/p-barra.webp",
+   "descripcion": "No moja el papel",
+   "alias": "adhesivo barra|pegamento barra|barra adhesiva|barrita",
+   "destacado": 58
+  },
+  {
+   "_id": "cinta",
+   "nombre": "Cinta adhesiva transparente",
+   "categoria": "Pegar y cortar",
+   "precio": 0,
+   "foto": "img/p-cinta.webp",
+   "descripcion": "Aclaranos ancho y largo en la nota",
+   "alias": "cinta|cinta adhesiva|cinta scotch|cinta embalar",
+   "destacado": 66
+  },
+  {
+   "_id": "tijera",
+   "nombre": "Tijera escolar",
+   "categoria": "Pegar y cortar",
+   "precio": 0,
+   "foto": "img/p-tijera.webp",
+   "descripcion": "Mangos de plástico",
+   "alias": "tijera|tijera escolar",
+   "destacado": 62
+  },
+  {
+   "_id": "goma",
+   "nombre": "Goma de borrar",
+   "categoria": "Pegar y cortar",
+   "precio": 0,
+   "foto": "img/p-goma.webp",
+   "descripcion": "Para lápiz negro",
+   "alias": "goma|goma borrar|goma lapiz",
+   "destacado": 57
+  },
+  {
+   "_id": "sacapuntas",
+   "nombre": "Sacapuntas",
+   "categoria": "Pegar y cortar",
+   "precio": 0,
+   "foto": "img/p-sacapuntas.webp",
+   "descripcion": "Con cuchilla de metal",
+   "alias": "sacapunta|saca punta",
+   "destacado": 56
+  },
+  {
+   "_id": "abrochadora",
+   "nombre": "Abrochadora",
+   "categoria": "Oficina",
+   "precio": 0,
+   "foto": "img/p-abrochadora.webp",
+   "descripcion": "Cuerpo de metal, de escritorio",
+   "alias": "abrochadora|engrampadora",
+   "destacado": 91
+  },
+  {
+   "_id": "broches",
+   "nombre": "Broches para abrochadora",
+   "categoria": "Oficina",
+   "precio": 0,
+   "foto": "img/p-broches.webp",
+   "descripcion": "Decinos la medida en la nota",
+   "alias": "broche|broche abrochadora|grampa|ganchito",
+   "destacado": 54
+  },
+  {
+   "_id": "perforadora",
+   "nombre": "Perforadora de dos agujeros",
+   "categoria": "Oficina",
+   "precio": 0,
+   "foto": "img/p-perforadora.webp",
+   "descripcion": "De escritorio",
+   "alias": "perforadora",
+   "destacado": 50
+  },
+  {
+   "_id": "clips",
+   "nombre": "Clips de metal",
+   "categoria": "Oficina",
+   "precio": 0,
+   "foto": "img/p-clips.webp",
+   "descripcion": "Para sujetar hojas sin abrochar",
+   "alias": "clip",
+   "destacado": 49
+  },
+  {
+   "_id": "geometria",
+   "nombre": "Escuadra y transportador",
+   "categoria": "Oficina",
+   "precio": 0,
+   "foto": "img/p-geometria.webp",
+   "descripcion": "De plástico transparente",
+   "alias": "escuadra|transportador|geometria|set geometria|util geometria",
+   "destacado": 48
+  }
+ ]
+}
