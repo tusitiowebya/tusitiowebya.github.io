@@ -1,0 +1,175 @@
+{
+ "aviso": "Productos, fotos y precios publicados en el Instagram @ponys_polirubro (28/12/2026). Precio 0 = consultar. Con el slug de CobrOS en config.js se reemplaza por el catálogo real.",
+ "productos": [
+  {
+   "_id": "nieve-1",
+   "nombre": "Nieve loca en aerosol, 370 ml",
+   "categoria": "Fiestas",
+   "precio": 2999,
+   "foto": "img/p-nieve-1.webp",
+   "descripcion": "Contenido: 370 ml / 320 g · Nieve artificial para cotillón · Marca Nashville · Llevando 2 pagás $5.499",
+   "destacado": 95,
+   "para": "fiesta"
+  },
+  {
+   "_id": "nieve-2",
+   "nombre": "Nieve loca x 2 aerosoles",
+   "categoria": "Fiestas",
+   "precio": 5499,
+   "foto": "img/p-nieve-2.webp",
+   "descripcion": "2 aerosoles de 370 ml / 320 g · Marca Nashville · Sale $2.750 cada uno",
+   "destacado": 90,
+   "para": ""
+  },
+  {
+   "_id": "nieve-12",
+   "nombre": "Nieve loca, pack de 12 aerosoles",
+   "categoria": "Fiestas",
+   "precio": 25999,
+   "foto": "img/p-nieve-12.webp",
+   "descripcion": "12 aerosoles de 370 ml / 320 g · Marca Nashville · Sale $2.167 cada uno",
+   "destacado": 100,
+   "para": "fiesta"
+  },
+  {
+   "_id": "ventilador",
+   "nombre": "Ventilador 3 en 1 de 18 pulgadas",
+   "categoria": "Hogar y verano",
+   "precio": 43999,
+   "foto": "img/p-ventilador.webp",
+   "descripcion": "3 usos: de pie, de mesa o turbo de piso · 18 pulgadas · Marca Star Trak",
+   "destacado": 98,
+   "para": "casa"
+  },
+  {
+   "_id": "conservadora",
+   "nombre": "Conservadora de 34 litros con manija",
+   "categoria": "Hogar y verano",
+   "precio": 22999,
+   "foto": "img/p-conservadora.webp",
+   "descripcion": "Capacidad: 34 litros · Manija para llevarla y tapa que se saca entera",
+   "destacado": 97,
+   "para": "casa adulto"
+  },
+  {
+   "_id": "microfono",
+   "nombre": "Micrófono karaoke inalámbrico con parlante",
+   "categoria": "Audio",
+   "precio": 0,
+   "foto": "img/p-microfono.webp",
+   "descripcion": "Modelo WS-858 · Colores: Naranja, Dorado, Plateado, Celeste, Rosa, Negro · El parlante va en el mismo micrófono",
+   "destacado": 88,
+   "para": "fiesta adolescente adulto"
+  },
+  {
+   "_id": "parlante",
+   "nombre": "Mini parlante portátil con luces GTS-1408",
+   "categoria": "Audio",
+   "precio": 0,
+   "foto": "img/p-parlante.webp",
+   "descripcion": "Marca Greennice · Colores: Negro, Rosa, Gris, Azul oscuro, Azul · Aro de luces de colores y correa para colgarlo",
+   "destacado": 86,
+   "para": "adolescente adulto"
+  },
+  {
+   "_id": "astronauta",
+   "nombre": "Parlante Astronauta M1 con luces RGB",
+   "categoria": "Audio",
+   "precio": 0,
+   "foto": "img/p-astronauta.webp",
+   "descripcion": "Potencia: 5 W · Luces RGB en el visor · Se conecta con el celular",
+   "destacado": 92,
+   "para": "adolescente"
+  },
+  {
+   "_id": "jellykins",
+   "nombre": "Magic Jellykins, peluche sorpresa en frasco",
+   "categoria": "Juguetería",
+   "precio": 0,
+   "foto": "img/p-jellykins.webp",
+   "descripcion": "Edad: desde 5 años · El personaje aparece al agregar agua y agitar",
+   "destacado": 94,
+   "para": "chicos"
+  },
+  {
+   "_id": "mega",
+   "nombre": "Mega Caja de Squishies",
+   "categoria": "Squishies",
+   "precio": 0,
+   "foto": "img/p-mega.webp",
+   "descripcion": "Varios squishies en una sola caja · Edad: consultá la recomendada",
+   "destacado": 91,
+   "para": "chicos adolescente"
+  },
+  {
+   "_id": "golosinas",
+   "nombre": "Squishies golosina en bolsita",
+   "categoria": "Squishies",
+   "precio": 0,
+   "foto": "img/p-golosinas.webp",
+   "descripcion": "Forma de golosinas y galletitas · Edad: desde 3 años · No son comestibles",
+   "destacado": 80,
+   "para": "chicos"
+  },
+  {
+   "_id": "dumpling",
+   "nombre": "Squishy dumpling con vaporera",
+   "categoria": "Squishies",
+   "precio": 0,
+   "foto": "img/p-dumpling.webp",
+   "descripcion": "Dumpling con brillitos y carita · Viene en su vaporera con tapa",
+   "destacado": 89,
+   "para": "chicos adolescente"
+  },
+  {
+   "_id": "mora",
+   "nombre": "Squishy racimo súper blando",
+   "categoria": "Squishies",
+   "precio": 0,
+   "foto": "img/p-mora.webp",
+   "descripcion": "Bien grande y blando · Vuelve a su forma",
+   "destacado": 84,
+   "para": "chicos"
+  },
+  {
+   "_id": "chocolate",
+   "nombre": "Squishy barra de chocolate",
+   "categoria": "Squishies",
+   "precio": 0,
+   "foto": "img/p-chocolate.webp",
+   "descripcion": "Parece una tableta de verdad · No es comestible",
+   "destacado": 82,
+   "para": "adolescente"
+  },
+  {
+   "_id": "papas",
+   "nombre": "Squishy tubo de papas",
+   "categoria": "Squishies",
+   "precio": 0,
+   "foto": "img/p-papas.webp",
+   "descripcion": "Se dobla y se aplasta entero · No es comestible",
+   "destacado": 78,
+   "para": "adolescente"
+  },
+  {
+   "_id": "donas",
+   "nombre": "Squishy dona con granas",
+   "categoria": "Squishies",
+   "precio": 0,
+   "foto": "img/p-donas.webp",
+   "descripcion": "Se ven en chocolate, celeste y rosa: consultá cuáles quedan · No es comestible",
+   "destacado": 76,
+   "para": ""
+  },
+  {
+   "_id": "manteca",
+   "nombre": "Squishy pan de manteca",
+   "categoria": "Squishies",
+   "precio": 0,
+   "foto": "img/p-manteca.webp",
+   "descripcion": "El de los videos: se aplasta como manteca · No es comestible",
+   "destacado": 74,
+   "para": ""
+  }
+ ]
+}
