@@ -1,0 +1,141 @@
+{
+ "aviso": "Títulos y contenidos de EJEMPLO, salvo la guía de 5 tips. Precio 0 = a definir. Con el SLUG de CobrOS en config.js se reemplaza por el catálogo real.",
+ "productos": [
+  {
+   "_id": "tips",
+   "nombre": "5 tips para proyectar tu año",
+   "area": "Proyectos",
+   "formato": "Guía",
+   "foto": "img/botella.webp",
+   "fondo": "c",
+   "precio": 0,
+   "dest": 100,
+   "descripcion": "La guía que Gisela manda a quienes le comentan PROYECTO en Instagram. Pedila y te llega por WhatsApp.",
+   "para": "Para ordenar por dónde empezar.",
+   "modulos": [],
+   "real": 1,
+   "gratis": 1
+  },
+  {
+   "_id": "proyecta",
+   "nombre": "Proyectá tu 2027",
+   "area": "Proyectos",
+   "formato": "Taller en vivo",
+   "foto": "img/barco.webp",
+   "fondo": "n",
+   "precio": 0,
+   "dest": 95,
+   "descripcion": "Elegir con conciencia qué rumbo darle al año, en lugar de tachar metas.",
+   "para": "Para quien siente que vive en piloto automático.",
+   "modulos": [
+    "De dónde venís: balance del año",
+    "Qué querés sostener y qué querés soltar",
+    "Un rumbo por área",
+    "Primer paso y fecha"
+   ]
+  },
+  {
+   "_id": "limites",
+   "nombre": "Límites sin culpa",
+   "area": "Pareja",
+   "formato": "Curso grabado",
+   "foto": "img/boya.webp",
+   "fondo": "e",
+   "precio": 0,
+   "dest": 90,
+   "descripcion": "Vínculos, acuerdos y límites: cómo decir que no y seguir cerca.",
+   "para": "Para quien dice que sí y después se enoja.",
+   "modulos": [
+    "Qué es un límite y qué no",
+    "Lo que cuesta decir",
+    "Acuerdos que se revisan",
+    "Práctica: tres conversaciones"
+   ]
+  },
+  {
+   "_id": "descanso",
+   "nombre": "Descansar sin culpa",
+   "area": "Estrés",
+   "formato": "Guía",
+   "foto": "img/caracola.webp",
+   "fondo": "t",
+   "precio": 0,
+   "dest": 85,
+   "descripcion": "Señales del cuerpo y formas concretas de bajar un cambio.",
+   "para": "Para quien llega a las vacaciones y no puede parar.",
+   "modulos": [
+    "Señales de que estás en modo alerta",
+    "Pausas que entran en un día común",
+    "Cuando vuelve la rutina"
+   ]
+  },
+  {
+   "_id": "dinero",
+   "nombre": "Lo que vale para vos",
+   "area": "Dinero",
+   "formato": "Curso grabado",
+   "foto": "img/ostra.webp",
+   "fondo": "n",
+   "precio": 0,
+   "dest": 80,
+   "descripcion": "Tu relación con el dinero, las decisiones y el valor propio.",
+   "para": "Para quien evita mirar los números o le cuesta cobrar.",
+   "modulos": [
+    "La historia del dinero en tu casa",
+    "Decidir con calma",
+    "Poner precio a tu trabajo"
+   ]
+  },
+  {
+   "_id": "mandatos",
+   "nombre": "Mandatos: lo heredado y lo elegido",
+   "area": "Familia",
+   "formato": "Taller en vivo",
+   "foto": "img/ancla.webp",
+   "fondo": "e",
+   "precio": 0,
+   "dest": 75,
+   "descripcion": "Reconocer las cargas que vienen de familia y decidir cuáles seguís llevando.",
+   "para": "Para quien siente que vive el plan de otro.",
+   "modulos": [
+    "Frases que se repiten en tu familia",
+    "Qué te sostiene y qué te frena",
+    "Elegir de nuevo"
+   ]
+  },
+  {
+   "_id": "remar",
+   "nombre": "Trabajar sin romperte",
+   "area": "Trabajo",
+   "formato": "Curso grabado",
+   "foto": "img/remo.webp",
+   "fondo": "c",
+   "precio": 0,
+   "dest": 70,
+   "descripcion": "Desgaste, dirección y crecimiento: ordenar la semana antes de que te ordene ella.",
+   "para": "Para quien rinde siempre y llega sin energía.",
+   "modulos": [
+    "Dónde se te va la energía",
+    "Prioridades y pedidos",
+    "Una semana posible"
+   ]
+  },
+  {
+   "_id": "pertenecer",
+   "nombre": "Volver a encontrarse",
+   "area": "Vida social",
+   "formato": "Taller en vivo",
+   "foto": "img/faro.webp",
+   "fondo": "t",
+   "precio": 0,
+   "dest": 65,
+   "descripcion": "Pertenencia y energía: con quién estás bien y cómo volver a acercarte.",
+   "para": "Para quien se mudó, se aisló o cambió de etapa.",
+   "modulos": [
+    "Tu mapa de vínculos",
+    "Lo que da energía y lo que la saca",
+    "Un acercamiento por semana"
+   ]
+  }
+ ]
+}
