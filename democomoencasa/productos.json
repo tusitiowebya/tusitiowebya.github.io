@@ -1,0 +1,257 @@
+{
+ "aviso": "Carta de EJEMPLO con fotos ilustrativas (IA). Precio 0 = consultar. Con el slug de CobrOS en config.js se reemplaza por la carta real.",
+ "productos": [
+  {
+   "_id": "combo-milanesa",
+   "nombre": "Combo milanesa",
+   "categoria": "Combos",
+   "precio": 0,
+   "foto": "img/combo-milanesa.webp",
+   "descripcion": "Milanesa con guarnición y bebida · Elegí la milanesa: Napolitana, A caballo, Simple · Elegí la guarnición: Papas fritas, Puré, Ensalada mixta, Arroz · Elegí la bebida: Gaseosa, Limonada, Agua con gas",
+   "destacado": 100
+  },
+  {
+   "_id": "combo-hamburguesa",
+   "nombre": "Combo hamburguesa",
+   "categoria": "Combos",
+   "precio": 0,
+   "foto": "img/combo-hamburguesa.webp",
+   "descripcion": "Hamburguesa casera con guarnición y bebida · Elegí la carne: Simple, Doble · Elegí la guarnición: Papas fritas, Puré, Ensalada mixta, Arroz · Elegí la bebida: Gaseosa, Limonada, Agua con gas",
+   "destacado": 99
+  },
+  {
+   "_id": "combo-pastas",
+   "nombre": "Combo pastas",
+   "categoria": "Combos",
+   "precio": 0,
+   "foto": "img/combo-pastas.webp",
+   "descripcion": "Un plato de pasta con bebida · Elegí la pasta: Ñoquis, Tallarines, Canelones · Elegí la salsa: Boloñesa, Tuco, Blanca, Mixta · Elegí la bebida: Gaseosa, Limonada, Agua con gas",
+   "destacado": 98
+  },
+  {
+   "_id": "combo-empanadas",
+   "nombre": "Combo empanadas",
+   "categoria": "Combos",
+   "precio": 0,
+   "foto": "img/combo-empanadas.webp",
+   "descripcion": "Empanadas al horno con bebida · Elegí la cantidad: Media docena, Una docena · Elegí el gusto: Carne, Jamón y queso, Verdura, Surtidas · Elegí la bebida: Gaseosa, Limonada, Agua con gas",
+   "destacado": 97
+  },
+  {
+   "_id": "combo-familiar",
+   "nombre": "Combo familiar",
+   "categoria": "Combos",
+   "precio": 0,
+   "foto": "img/combo-familiar.webp",
+   "descripcion": "Pollo al horno para compartir, guarnición, bebida y postre · Elegí la guarnición: Papas fritas, Puré, Ensalada mixta, Arroz · Elegí la bebida: Gaseosa, Limonada, Agua con gas · Elegí el postre: Flan, Budín de pan, Ensalada de frutas",
+   "destacado": 96
+  },
+  {
+   "_id": "mila-napo",
+   "nombre": "Milanesa napolitana",
+   "categoria": "Minutas",
+   "precio": 0,
+   "foto": "img/p-mila-napo.webp",
+   "descripcion": "Con salsa, jamón y queso gratinado",
+   "destacado": 95
+  },
+  {
+   "_id": "mila-caballo",
+   "nombre": "Milanesa a caballo",
+   "categoria": "Minutas",
+   "precio": 0,
+   "foto": "img/p-mila-caballo.webp",
+   "descripcion": "Con dos huevos fritos",
+   "destacado": 94
+  },
+  {
+   "_id": "burga",
+   "nombre": "Hamburguesa casera",
+   "categoria": "Minutas",
+   "precio": 0,
+   "foto": "img/p-burga.webp",
+   "descripcion": "Con lechuga, tomate y cheddar",
+   "destacado": 93
+  },
+  {
+   "_id": "sanguche",
+   "nombre": "Sánguche de milanesa",
+   "categoria": "Minutas",
+   "precio": 0,
+   "foto": "img/p-sanguche.webp",
+   "descripcion": "Con lechuga, tomate y mayonesa",
+   "destacado": 92
+  },
+  {
+   "_id": "pizza",
+   "nombre": "Pizza de muzzarella",
+   "categoria": "Minutas",
+   "precio": 0,
+   "foto": "img/p-pizza.webp",
+   "descripcion": "Con aceitunas y orégano",
+   "destacado": 91
+  },
+  {
+   "_id": "noquis",
+   "nombre": "Ñoquis de papa",
+   "categoria": "Pastas",
+   "precio": 0,
+   "foto": "img/p-noquis.webp",
+   "descripcion": "Con salsa boloñesa y queso rallado",
+   "destacado": 90
+  },
+  {
+   "_id": "tallarines",
+   "nombre": "Tallarines",
+   "categoria": "Pastas",
+   "precio": 0,
+   "foto": "img/p-tallarines.webp",
+   "descripcion": "Con salsa boloñesa y queso rallado",
+   "destacado": 89
+  },
+  {
+   "_id": "canelones",
+   "nombre": "Canelones",
+   "categoria": "Pastas",
+   "precio": 0,
+   "foto": "img/p-canelones.webp",
+   "descripcion": "Con salsa mixta, gratinados",
+   "destacado": 88
+  },
+  {
+   "_id": "guiso",
+   "nombre": "Guiso de lentejas",
+   "categoria": "Olla y horno",
+   "precio": 0,
+   "foto": "img/p-guiso.webp",
+   "descripcion": "Con chorizo colorado, panceta y verduras",
+   "destacado": 87
+  },
+  {
+   "_id": "pollo",
+   "nombre": "Pollo al horno con papas",
+   "categoria": "Olla y horno",
+   "precio": 0,
+   "foto": "img/p-pollo.webp",
+   "descripcion": "Pata y muslo con romero",
+   "destacado": 86
+  },
+  {
+   "_id": "pastel",
+   "nombre": "Pastel de papas",
+   "categoria": "Olla y horno",
+   "precio": 0,
+   "foto": "img/p-pastel.webp",
+   "descripcion": "Carne cortada abajo, puré dorado arriba",
+   "destacado": 85
+  },
+  {
+   "_id": "tarta",
+   "nombre": "Tarta de acelga",
+   "categoria": "Olla y horno",
+   "precio": 0,
+   "foto": "img/p-tarta.webp",
+   "descripcion": "Con huevo, en porciones",
+   "destacado": 84
+  },
+  {
+   "_id": "empanadas",
+   "nombre": "Empanadas al horno",
+   "categoria": "Olla y horno",
+   "precio": 0,
+   "foto": "img/p-empanadas.webp",
+   "descripcion": "Elegí el gusto: Carne, Jamón y queso, Verdura",
+   "destacado": 83
+  },
+  {
+   "_id": "papas",
+   "nombre": "Papas fritas",
+   "categoria": "Guarniciones",
+   "precio": 0,
+   "foto": "img/p-papas.webp",
+   "descripcion": "Cortadas a mano",
+   "destacado": 82
+  },
+  {
+   "_id": "pure",
+   "nombre": "Puré de papas",
+   "categoria": "Guarniciones",
+   "precio": 0,
+   "foto": "img/p-pure.webp",
+   "descripcion": "Con manteca y nuez moscada",
+   "destacado": 81
+  },
+  {
+   "_id": "ensalada",
+   "nombre": "Ensalada mixta",
+   "categoria": "Guarniciones",
+   "precio": 0,
+   "foto": "img/p-ensalada.webp",
+   "descripcion": "Lechuga, tomate y cebolla",
+   "destacado": 80
+  },
+  {
+   "_id": "arroz",
+   "nombre": "Arroz con verduras",
+   "categoria": "Guarniciones",
+   "precio": 0,
+   "foto": "img/p-arroz.webp",
+   "descripcion": "Arvejas, zanahoria y morrón",
+   "destacado": 79
+  },
+  {
+   "_id": "cola",
+   "nombre": "Gaseosa",
+   "categoria": "Bebidas",
+   "precio": 0,
+   "foto": "img/p-cola.webp",
+   "descripcion": "Preguntanos qué marcas y tamaños hay",
+   "destacado": 78
+  },
+  {
+   "_id": "limonada",
+   "nombre": "Limonada",
+   "categoria": "Bebidas",
+   "precio": 0,
+   "foto": "img/p-limonada.webp",
+   "descripcion": "Con menta",
+   "destacado": 77
+  },
+  {
+   "_id": "agua",
+   "nombre": "Agua con gas",
+   "categoria": "Bebidas",
+   "precio": 0,
+   "foto": "img/p-agua.webp",
+   "descripcion": "Bien fría",
+   "destacado": 76
+  },
+  {
+   "_id": "flan",
+   "nombre": "Flan casero",
+   "categoria": "Postres",
+   "precio": 0,
+   "foto": "img/p-flan.webp",
+   "descripcion": "Con crema",
+   "destacado": 75
+  },
+  {
+   "_id": "budin",
+   "nombre": "Budín de pan",
+   "categoria": "Postres",
+   "precio": 0,
+   "foto": "img/p-budin.webp",
+   "descripcion": "Con caramelo",
+   "destacado": 74
+  },
+  {
+   "_id": "frutas",
+   "nombre": "Ensalada de frutas",
+   "categoria": "Postres",
+   "precio": 0,
+   "foto": "img/p-frutas.webp",
+   "descripcion": "Fruta de estación",
+   "destacado": 73
+  }
+ ]
+}
