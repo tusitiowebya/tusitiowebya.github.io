@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://origenemocional.tupaginaya.com.ar/sitemap.xml
