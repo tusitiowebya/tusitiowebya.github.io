@@ -1,0 +1,329 @@
+{
+ "aviso": "Catálogo de muestra. Imágenes ilustrativas. Precio 0 = a consultar. Con el slug de CobrOS en config.js se reemplaza por el catálogo real.",
+ "productos": [
+  {
+   "_id": "cuaderno",
+   "nombre": "Cuaderno de tapa dura",
+   "categoria": "Cuadernos y carpetas",
+   "precio": 0,
+   "foto": "img/p-cuaderno.webp",
+   "descripcion": "Tipo: Rayado, Cuadriculado, Liso · Para forrar o usar así",
+   "destacado": 100
+  },
+  {
+   "_id": "lapices",
+   "nombre": "Lápices de colores",
+   "categoria": "Lápices y biromes",
+   "precio": 0,
+   "foto": "img/p-lapices.webp",
+   "descripcion": "Tipo: 12 largos, 24 largos, 12 cortos · En caja",
+   "destacado": 99
+  },
+  {
+   "_id": "mochila",
+   "nombre": "Mochila escolar",
+   "categoria": "Mochila y oficina",
+   "precio": 0,
+   "foto": "img/p-mochila.webp",
+   "descripcion": "Color: Naranja, Petróleo, Rosa, Amarillo, Azul, Verde · Con bolsillo adelante",
+   "destacado": 98
+  },
+  {
+   "_id": "cartuchera",
+   "nombre": "Cartuchera con cierre",
+   "categoria": "Mochila y oficina",
+   "precio": 0,
+   "foto": "img/p-cartuchera.webp",
+   "descripcion": "Decinos el color en la nota",
+   "destacado": 97
+  },
+  {
+   "_id": "arana",
+   "nombre": "Papel araña",
+   "categoria": "Cuadernos y carpetas",
+   "precio": 0,
+   "foto": "img/p-arana.webp",
+   "descripcion": "Color: Azul, Rojo, Verde · Para forrar cuadernos",
+   "destacado": 96
+  },
+  {
+   "_id": "repuesto",
+   "nombre": "Repuesto de hojas",
+   "categoria": "Cuadernos y carpetas",
+   "precio": 0,
+   "foto": "img/p-repuesto.webp",
+   "descripcion": "Tipo: Rayado, Cuadriculado · Para carpeta, con agujeros",
+   "destacado": 95
+  },
+  {
+   "_id": "boligrafos",
+   "nombre": "Biromes",
+   "categoria": "Lápices y biromes",
+   "precio": 0,
+   "foto": "img/p-boligrafos.webp",
+   "descripcion": "Color: Azul, Negro, Rojo, Verde",
+   "destacado": 94
+  },
+  {
+   "_id": "temperas",
+   "nombre": "Témperas",
+   "categoria": "Arte y papeles",
+   "precio": 0,
+   "foto": "img/p-temperas.webp",
+   "descripcion": "Pote chico, con tapa",
+   "destacado": 93
+  },
+  {
+   "_id": "tijera",
+   "nombre": "Tijera escolar",
+   "categoria": "Cortar y pegar",
+   "precio": 0,
+   "foto": "img/p-tijera.webp",
+   "descripcion": "Punta redondeada",
+   "destacado": 92
+  },
+  {
+   "_id": "adhesivo",
+   "nombre": "Adhesivo líquido",
+   "categoria": "Cortar y pegar",
+   "precio": 0,
+   "foto": "img/p-adhesivo.webp",
+   "descripcion": "Con pico, transparente",
+   "destacado": 91
+  },
+  {
+   "_id": "carpeta",
+   "nombre": "Carpeta con anillos",
+   "categoria": "Cuadernos y carpetas",
+   "precio": 0,
+   "foto": "img/p-carpeta.webp",
+   "descripcion": "Tamaño: N° 3, A4, Oficio",
+   "destacado": 90
+  },
+  {
+   "_id": "negro",
+   "nombre": "Lápiz negro con goma",
+   "categoria": "Lápices y biromes",
+   "precio": 0,
+   "foto": "img/p-negro.webp",
+   "descripcion": "Para escribir y dibujar",
+   "destacado": 89
+  },
+  {
+   "_id": "marcadores",
+   "nombre": "Marcadores de colores",
+   "categoria": "Lápices y biromes",
+   "precio": 0,
+   "foto": "img/p-marcadores.webp",
+   "descripcion": "Tipo: Punta fina, Punta gruesa · En sobre",
+   "destacado": 88
+  },
+  {
+   "_id": "cartulina",
+   "nombre": "Cartulina",
+   "categoria": "Arte y papeles",
+   "precio": 0,
+   "foto": "img/p-cartulina.webp",
+   "descripcion": "Color: Surtido, Rojo, Naranja, Amarillo, Verde, Celeste, Azul, Rosa, Negro, Blanco · Lámina lisa",
+   "destacado": 87
+  },
+  {
+   "_id": "espiral",
+   "nombre": "Cuaderno con espiral",
+   "categoria": "Cuadernos y carpetas",
+   "precio": 0,
+   "foto": "img/p-espiral.webp",
+   "descripcion": "Tipo: Rayado, Cuadriculado, Liso · Tamaño A4",
+   "destacado": 86
+  },
+  {
+   "_id": "goma",
+   "nombre": "Goma de borrar",
+   "categoria": "Lápices y biromes",
+   "precio": 0,
+   "foto": "img/p-goma.webp",
+   "descripcion": "Para lápiz negro",
+   "destacado": 85
+  },
+  {
+   "_id": "sacapuntas",
+   "nombre": "Sacapuntas con depósito",
+   "categoria": "Lápices y biromes",
+   "precio": 0,
+   "foto": "img/p-sacapuntas.webp",
+   "descripcion": "No deja viruta en el banco",
+   "destacado": 84
+  },
+  {
+   "_id": "acuarelas",
+   "nombre": "Acuarelas",
+   "categoria": "Arte y papeles",
+   "precio": 0,
+   "foto": "img/p-acuarelas.webp",
+   "descripcion": "Doce colores, con pincel",
+   "destacado": 83
+  },
+  {
+   "_id": "pinceles",
+   "nombre": "Pinceles",
+   "categoria": "Arte y papeles",
+   "precio": 0,
+   "foto": "img/p-pinceles.webp",
+   "descripcion": "Tipo: Fino, Mediano, Grueso, Juego surtido",
+   "destacado": 82
+  },
+  {
+   "_id": "plastilina",
+   "nombre": "Plastilina",
+   "categoria": "Arte y papeles",
+   "precio": 0,
+   "foto": "img/p-plastilina.webp",
+   "descripcion": "Barras de colores",
+   "destacado": 81
+  },
+  {
+   "_id": "etiquetas",
+   "nombre": "Etiquetas escolares",
+   "categoria": "Cuadernos y carpetas",
+   "precio": 0,
+   "foto": "img/p-etiquetas.webp",
+   "descripcion": "Autoadhesivas, para nombre y materia",
+   "destacado": 80
+  },
+  {
+   "_id": "folios",
+   "nombre": "Folios transparentes",
+   "categoria": "Cuadernos y carpetas",
+   "precio": 0,
+   "foto": "img/p-folios.webp",
+   "descripcion": "Tamaño: A4, Oficio · Con tira perforada",
+   "destacado": 79
+  },
+  {
+   "_id": "resaltadores",
+   "nombre": "Resaltadores",
+   "categoria": "Lápices y biromes",
+   "precio": 0,
+   "foto": "img/p-resaltadores.webp",
+   "descripcion": "Color: Amarillo, Rosa, Verde, Naranja",
+   "destacado": 78
+  },
+  {
+   "_id": "corrector",
+   "nombre": "Lápiz corrector",
+   "categoria": "Lápices y biromes",
+   "precio": 0,
+   "foto": "img/p-corrector.webp",
+   "descripcion": "Punta de metal",
+   "destacado": 77
+  },
+  {
+   "_id": "regla",
+   "nombre": "Regla",
+   "categoria": "Cortar y pegar",
+   "precio": 0,
+   "foto": "img/p-regla.webp",
+   "descripcion": "Tipo: 20 cm, 30 cm · De plástico transparente",
+   "destacado": 76
+  },
+  {
+   "_id": "geometria",
+   "nombre": "Escuadra y transportador",
+   "categoria": "Cortar y pegar",
+   "precio": 0,
+   "foto": "img/p-geometria.webp",
+   "descripcion": "De plástico transparente",
+   "destacado": 75
+  },
+  {
+   "_id": "compas",
+   "nombre": "Compás",
+   "categoria": "Cortar y pegar",
+   "precio": 0,
+   "foto": "img/p-compas.webp",
+   "descripcion": "De metal, con mina",
+   "destacado": 74
+  },
+  {
+   "_id": "block",
+   "nombre": "Block de dibujo",
+   "categoria": "Arte y papeles",
+   "precio": 0,
+   "foto": "img/p-block.webp",
+   "descripcion": "Tipo: Blanco, De color · Hojas para pintar",
+   "destacado": 73
+  },
+  {
+   "_id": "gomaeva",
+   "nombre": "Goma eva",
+   "categoria": "Arte y papeles",
+   "precio": 0,
+   "foto": "img/p-gomaeva.webp",
+   "descripcion": "Color: Surtido, Rojo, Naranja, Amarillo, Verde, Celeste, Azul, Rosa, Negro, Blanco · Plancha blanda",
+   "destacado": 72
+  },
+  {
+   "_id": "glase",
+   "nombre": "Papel glasé",
+   "categoria": "Arte y papeles",
+   "precio": 0,
+   "foto": "img/p-glase.webp",
+   "descripcion": "Tipo: Lustre, Metalizado · Para recortar y pegar",
+   "destacado": 71
+  },
+  {
+   "_id": "barra",
+   "nombre": "Adhesivo en barra",
+   "categoria": "Cortar y pegar",
+   "precio": 0,
+   "foto": "img/p-barra.webp",
+   "descripcion": "No moja el papel",
+   "destacado": 70
+  },
+  {
+   "_id": "cinta",
+   "nombre": "Cinta adhesiva",
+   "categoria": "Cortar y pegar",
+   "precio": 0,
+   "foto": "img/p-cinta.webp",
+   "descripcion": "Transparente. Aclaranos el ancho en la nota",
+   "destacado": 69
+  },
+  {
+   "_id": "resma",
+   "nombre": "Resma A4",
+   "categoria": "Mochila y oficina",
+   "precio": 0,
+   "foto": "img/p-resma.webp",
+   "descripcion": "Para impresora y fotocopiadora",
+   "destacado": 68
+  },
+  {
+   "_id": "abrochadora",
+   "nombre": "Abrochadora",
+   "categoria": "Mochila y oficina",
+   "precio": 0,
+   "foto": "img/p-abrochadora.webp",
+   "descripcion": "Cuerpo de metal, de escritorio",
+   "destacado": 67
+  },
+  {
+   "_id": "broches",
+   "nombre": "Broches para abrochadora",
+   "categoria": "Mochila y oficina",
+   "precio": 0,
+   "foto": "img/p-broches.webp",
+   "descripcion": "Decinos la medida en la nota",
+   "destacado": 66
+  },
+  {
+   "_id": "calculadora",
+   "nombre": "Calculadora",
+   "categoria": "Mochila y oficina",
+   "precio": 0,
+   "foto": "img/p-calculadora.webp",
+   "descripcion": "De escritorio, teclas grandes",
+   "destacado": 65
+  }
+ ]
+}
