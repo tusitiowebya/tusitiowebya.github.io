@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://audelor.tupaginaya.com.ar/sitemap.xml
