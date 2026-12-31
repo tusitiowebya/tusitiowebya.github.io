@@ -1,0 +1,1 @@
+{"name": "Radio Popular Ibarreta", "short_name": "Radio Popular", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#12A7AC", "theme_color": "#12A7AC", "lang": "es-AR", "icons": [{"src": "favicon-512.png", "sizes": "512x512", "type": "image/png"}, {"src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png"}]}

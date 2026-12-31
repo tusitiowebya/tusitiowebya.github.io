@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://radiopopular.tupaginaya.com.ar/sitemap.xml
