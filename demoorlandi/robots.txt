@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://orlandipropiedades.tupaginaya.com.ar/sitemap.xml
