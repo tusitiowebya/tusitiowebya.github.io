@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://soeaguilar.tupaginaya.com.ar/sitemap.xml
